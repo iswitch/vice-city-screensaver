@@ -105,7 +105,7 @@ final class CanopySettingsArchive: NSObject, NSSecureCoding {
               let type = objc_getClass("WallpaperSettingsViewModelsXPC") as? AnyClass,
               let provider = Bundle.main.bundleIdentifier else { return nil }
         let identifier = "canopy"
-        let name = "Vice City Canopy"
+        let name = "Vice City Screensaver"
         let descriptor = CanopySettings.Descriptor(provider: provider, identifier: identifier, configuration: Data(identifier.utf8))
         let id = CanopySettings.ChoiceID(id: identifier, descriptor: descriptor)
         let thumbnail = CanopySettings.Thumbnail.image(url: thumbnailURL)

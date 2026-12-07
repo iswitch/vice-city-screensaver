@@ -22,7 +22,7 @@ struct CanopySetup {
         app.activate()
         let settings = URL(string: "x-apple.systempreferences:com.apple.Wallpaper-Settings.extension")!
         let alert = NSAlert()
-        alert.messageText = "Vice City Canopy"
+        alert.messageText = "Vice City Screensaver"
         alert.informativeText = "Use the canopy as your wallpaper and screen saver across all displays and Spaces."
         alert.addButton(withTitle: "Use Wallpaper & Screen Saver")
         alert.addButton(withTitle: "Open Wallpaper Settings")
@@ -42,7 +42,7 @@ struct CanopySetup {
                 let message = NSAlert()
                 message.messageText = "Automatic setup couldn’t finish"
                 message.informativeText = error.localizedDescription
-                    + "\n\nChoose Vice City Canopy in Wallpaper, then open Screen Saver and select Automatic."
+                    + "\n\nChoose Vice City Screensaver in Wallpaper, then open Screen Saver and select Automatic."
                 message.addButton(withTitle: "Open Wallpaper Settings")
                 message.addButton(withTitle: "Close")
                 if message.runModal() == .alertFirstButtonReturn { NSWorkspace.shared.open(settings) }
@@ -116,7 +116,7 @@ struct CanopySetup {
         }
         guard changed else { return }
         let replacement = try PropertyListSerialization.data(fromPropertyList: index, format: .binary, options: 0)
-        let backups = library.appendingPathComponent("Vice City Canopy/Backups")
+        let backups = library.appendingPathComponent("Vice City Screensaver/Backups")
         try FileManager.default.createDirectory(at: backups, withIntermediateDirectories: true)
         try original.write(to: backups.appendingPathComponent("Wallpaper-\(UUID()).plist"), options: .withoutOverwriting)
         guard try Data(contentsOf: store) == original else { throw ActivationError.concurrentChange }

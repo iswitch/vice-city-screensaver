@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-output="${1:-"$root/dist/Vice City Canopy.app"}"
+output="${1:-"$root/dist/Vice City Screensaver.app"}"
 identity="${DEVELOPER_ID_APPLICATION:--}"
 sign=(--force --options runtime --sign "$identity")
 if [[ "$identity" != "-" ]]; then sign+=(--timestamp); fi
@@ -12,13 +12,13 @@ if [[ -e "$output" ]]; then
     exit 1
 fi
 
-scratch="$(mktemp -d "${TMPDIR:-/tmp}/vice-city-canopy-build.XXXXXX")"
+scratch="$(mktemp -d "${TMPDIR:-/tmp}/vice-city-screensaver-build.XXXXXX")"
 trap 'rm -rf "$scratch"' EXIT
 xcodebuild -project "$root/Extension/CanopyNative.xcodeproj" -scheme CanopyNative \
     -configuration Release -destination 'generic/platform=macOS' -derivedDataPath "$scratch/Build" \
     COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO -quiet build
 
-app="$scratch/Vice City Canopy.app"
+app="$scratch/Vice City Screensaver.app"
 extension="$app/Contents/Extensions/CanopyNative.appex"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$app/Contents/Extensions"
 ditto "$scratch/Build/Build/Products/Release/CanopyNative.appex" "$extension"
