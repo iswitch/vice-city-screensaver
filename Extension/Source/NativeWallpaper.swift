@@ -227,9 +227,11 @@ private final class CanopyDesktop {
             renderer = try CanopyRenderer(device: device, resources: resources)
         }
         guard let renderer else { throw CanopyError.graphics }
-        let sky = selectedSkyMode(in: request) ?? .system
+        let existing = outputs[key]
+        // A request without picker values can reattach an existing desktop context.
+        let sky = selectedSkyMode(in: request) ?? existing?.skyMode ?? .system
         let output: CanopyOutput
-        if let existing = outputs[key], existing.layer.frame.size == size, existing.layer.contentsScale == scale {
+        if let existing, existing.layer.frame.size == size, existing.layer.contentsScale == scale {
             output = existing
             output.setSkyMode(sky)
         } else {
@@ -287,12 +289,28 @@ private final class CanopyOutput: NSObject {
     private struct Buffer {
         let image: IOSurfaceRef
         let texture: MTLTexture
+
+        init(device: MTLDevice, width: Int, height: Int) throws {
+            let stride = IOSurfaceAlignProperty(kIOSurfaceBytesPerRow, width * 4)
+            let props: [CFString: Any] = [kIOSurfaceWidth: width, kIOSurfaceHeight: height,
+                                          kIOSurfaceBytesPerElement: 4, kIOSurfaceBytesPerRow: stride,
+                                          kIOSurfaceAllocSize: stride * height, kIOSurfacePixelFormat: kCVPixelFormatType_32BGRA]
+            let color = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width,
+                                                                 height: height, mipmapped: false)
+            color.storageMode = .shared
+            color.usage = .renderTarget
+            guard let image = IOSurfaceCreate(props as CFDictionary),
+                  let texture = device.makeTexture(descriptor: color, iosurface: image, plane: 0)
+            else { throw CanopyError.graphics }
+            self.image = image
+            self.texture = texture
+        }
     }
 
     let context: CAContext
     let layer = CALayer()
     private let renderer: CanopyRenderer
-    private let buffers: [Buffer]
+    private var buffers: [Buffer]
     private let attachments: CanopyAttachments
     private let screen: NSScreen?
     private let display: UInt32
@@ -315,7 +333,7 @@ private final class CanopyOutput: NSObject {
     private var sampleFrames = 0
     private var sampleLongestInterval = 0.0
     private var dark: Bool
-    private var skyMode: CanopySkyMode
+    private(set) var skyMode: CanopySkyMode
     private var clockSkyHour: Double?
     private var presentedSkyHour: Double?
     private(set) var image: IOSurfaceRef?
@@ -344,21 +362,10 @@ private final class CanopyOutput: NSObject {
         let width = min(5120, max(2, Int((size.width * scale).rounded())))
         let height = max(2, Int((CGFloat(width) * size.height / max(size.width, 1)).rounded()))
         guard height <= 5120 else { throw CanopyError.graphics }
-        let color = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width,
-                                                             height: height, mipmapped: false)
-        color.storageMode = .shared
-        color.usage = .renderTarget
         attachments = try CanopyAttachments(renderer: renderer, width: width, height: height)
-        let stride = IOSurfaceAlignProperty(kIOSurfaceBytesPerRow, width * 4)
         // Two GPU frames can be queued while Core Animation keeps the current and previous surfaces.
         buffers = try (0..<4).map { _ in
-            let props: [CFString: Any] = [kIOSurfaceWidth: width, kIOSurfaceHeight: height,
-                                          kIOSurfaceBytesPerElement: 4, kIOSurfaceBytesPerRow: stride,
-                                          kIOSurfaceAllocSize: stride * height, kIOSurfacePixelFormat: kCVPixelFormatType_32BGRA]
-            guard let image = IOSurfaceCreate(props as CFDictionary),
-                  let texture = renderer.device.makeTexture(descriptor: color, iosurface: image, plane: 0)
-            else { throw CanopyError.graphics }
-            return Buffer(image: image, texture: texture)
+            try Buffer(device: renderer.device, width: width, height: height)
         }
         super.init()
         layer.frame = CGRect(origin: .zero, size: size)
@@ -420,6 +427,8 @@ private final class CanopyOutput: NSObject {
 
     func setSkyMode(_ value: CanopySkyMode) {
         guard value != skyMode else { return }
+        // A frame queued for the previous palette must not appear after the picker changes.
+        generation += 1
         clockSkyHour = value == .clock ? CanopySkyMode.localHour : nil
         skyMode = value
         if clock == nil { try? render(wait: true) }
@@ -475,10 +484,21 @@ private final class CanopyOutput: NSObject {
 
     private func render(wait: Bool) throws {
         // The remote compositor can hold a surface for multiple refreshes. Skip it even after the ring wraps.
-        guard let index = (0..<buffers.count).lazy.map({ (self.cursor + $0) % self.buffers.count }).first(where: {
-            let surface = buffers[$0].image
-            return surface !== image && !rendering.contains(IOSurfaceGetID(surface)) && !IOSurfaceIsInUse(surface)
-        }) else { return }
+        let available = (0..<buffers.count).lazy.map { (self.cursor + $0) % self.buffers.count }.filter {
+            let surface = self.buffers[$0].image
+            return surface !== self.image && !self.rendering.contains(IOSurfaceGetID(surface))
+        }
+        let index: Int
+        if let reusable = available.first(where: { !IOSurfaceIsInUse(buffers[$0].image) }) {
+            index = reusable
+        } else if wait, let replacement = available.first {
+            // A still frame may be the only update. Replace a retained slot instead of dropping the redraw.
+            index = replacement
+            let texture = buffers[index].texture
+            buffers[index] = try Buffer(device: renderer.device, width: texture.width, height: texture.height)
+        } else {
+            return
+        }
         let next = buffers[index]
         cursor = (index + 1) % buffers.count
         let pass = attachments.renderPass(for: next.texture)
