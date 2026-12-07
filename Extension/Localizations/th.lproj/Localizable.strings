@@ -1,0 +1,9 @@
+"skyMode.dawn" = "รุ่งอรุณ";
+"skyMode.day" = "กลางวัน";
+"skyMode.goldenHour" = "ช่วงแสงสีทอง";
+"skyMode.sunset" = "พระอาทิตย์ตก";
+"skyMode.blueHour" = "ช่วงแสงสีน้ำเงิน";
+"skyMode.label" = "โหมดท้องฟ้า";
+"skyMode.system" = "ตามรูปแบบหน้าตาของ macOS";
+"skyMode.clock" = "ตามเวลาท้องถิ่น";
+"skyMode.night" = "กลางคืน";

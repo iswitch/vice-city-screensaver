@@ -1,0 +1,9 @@
+"skyMode.dawn" = "黎明";
+"skyMode.day" = "白晝";
+"skyMode.goldenHour" = "黃金時刻";
+"skyMode.sunset" = "日落";
+"skyMode.blueHour" = "藍調時刻";
+"skyMode.label" = "天空";
+"skyMode.system" = "跟隨 macOS 外觀";
+"skyMode.clock" = "跟隨當地時間";
+"skyMode.night" = "夜晚";

@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Aamunkoitto";
+"skyMode.day" = "Päivä";
+"skyMode.goldenHour" = "Kultainen tunti";
+"skyMode.sunset" = "Auringonlasku";
+"skyMode.blueHour" = "Sininen hetki";
+"skyMode.label" = "Taivastila";
+"skyMode.system" = "macOS:n ulkoasun mukaan";
+"skyMode.clock" = "Paikallisen ajan mukaan";
+"skyMode.night" = "Yö";

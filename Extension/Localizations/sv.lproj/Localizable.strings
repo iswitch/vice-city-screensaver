@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Gryning";
+"skyMode.day" = "Dag";
+"skyMode.goldenHour" = "Gyllene timmen";
+"skyMode.sunset" = "Solnedgång";
+"skyMode.blueHour" = "Blå timmen";
+"skyMode.label" = "Himmelsläge";
+"skyMode.system" = "Följ macOS-utseende";
+"skyMode.clock" = "Följ lokal tid";
+"skyMode.night" = "Natt";

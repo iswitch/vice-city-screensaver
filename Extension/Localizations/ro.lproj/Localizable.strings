@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Zori";
+"skyMode.day" = "Zi";
+"skyMode.goldenHour" = "Ora de aur";
+"skyMode.sunset" = "Apus";
+"skyMode.blueHour" = "Ora albastră";
+"skyMode.label" = "Modul cerului";
+"skyMode.system" = "După aspectul macOS";
+"skyMode.clock" = "După ora locală";
+"skyMode.night" = "Noapte";

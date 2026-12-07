@@ -1,0 +1,9 @@
+"skyMode.dawn" = "שחר";
+"skyMode.day" = "יום";
+"skyMode.goldenHour" = "שעת הזהב";
+"skyMode.sunset" = "שקיעה";
+"skyMode.blueHour" = "השעה הכחולה";
+"skyMode.label" = "מצב השמיים";
+"skyMode.system" = "לפי המראה של macOS";
+"skyMode.clock" = "לפי השעה המקומית";
+"skyMode.night" = "לילה";

@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Hajnal";
+"skyMode.day" = "Nappal";
+"skyMode.goldenHour" = "Aranyóra";
+"skyMode.sunset" = "Naplemente";
+"skyMode.blueHour" = "Kék óra";
+"skyMode.label" = "Égbolt módja";
+"skyMode.system" = "A macOS megjelenése szerint";
+"skyMode.clock" = "A helyi idő szerint";
+"skyMode.night" = "Éjszaka";

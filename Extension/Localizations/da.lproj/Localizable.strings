@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Daggry";
+"skyMode.day" = "Dag";
+"skyMode.goldenHour" = "Den gyldne time";
+"skyMode.sunset" = "Solnedgang";
+"skyMode.blueHour" = "Den blå time";
+"skyMode.label" = "Himmeltilstand";
+"skyMode.system" = "Følg macOS-udseende";
+"skyMode.clock" = "Efter lokal tid";
+"skyMode.night" = "Nat";

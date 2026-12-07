@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Bình minh";
+"skyMode.day" = "Ban ngày";
+"skyMode.goldenHour" = "Giờ vàng";
+"skyMode.sunset" = "Hoàng hôn";
+"skyMode.blueHour" = "Giờ xanh";
+"skyMode.label" = "Chế độ bầu trời";
+"skyMode.system" = "Theo giao diện macOS";
+"skyMode.clock" = "Theo giờ địa phương";
+"skyMode.night" = "Đêm";

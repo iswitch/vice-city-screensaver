@@ -1,0 +1,9 @@
+"skyMode.dawn" = "الفجر";
+"skyMode.day" = "النهار";
+"skyMode.goldenHour" = "الساعة الذهبية";
+"skyMode.sunset" = "غروب الشمس";
+"skyMode.blueHour" = "الساعة الزرقاء";
+"skyMode.label" = "وضع السماء";
+"skyMode.system" = "حسب مظهر macOS";
+"skyMode.clock" = "حسب التوقيت المحلي";
+"skyMode.night" = "ليل";

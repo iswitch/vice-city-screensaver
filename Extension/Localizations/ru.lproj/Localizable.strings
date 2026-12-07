@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Рассвет";
+"skyMode.day" = "День";
+"skyMode.goldenHour" = "Золотой час";
+"skyMode.sunset" = "Закат";
+"skyMode.blueHour" = "Синий час";
+"skyMode.label" = "Небо";
+"skyMode.system" = "По теме macOS";
+"skyMode.clock" = "По местному времени";
+"skyMode.night" = "Ночь";

@@ -1,0 +1,9 @@
+"skyMode.dawn" = "भोर";
+"skyMode.day" = "दिन";
+"skyMode.goldenHour" = "सुनहरा पहर";
+"skyMode.sunset" = "सूर्यास्त";
+"skyMode.blueHour" = "नीला पहर";
+"skyMode.label" = "आकाश मोड";
+"skyMode.system" = "macOS के स्वरूप के अनुसार";
+"skyMode.clock" = "स्थानीय समय के अनुसार";
+"skyMode.night" = "रात";

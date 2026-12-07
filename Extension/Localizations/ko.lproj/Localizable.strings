@@ -1,0 +1,9 @@
+"skyMode.dawn" = "새벽";
+"skyMode.day" = "낮";
+"skyMode.goldenHour" = "골든 아워";
+"skyMode.sunset" = "일몰";
+"skyMode.blueHour" = "블루 아워";
+"skyMode.label" = "하늘 모드";
+"skyMode.system" = "macOS 화면 모드에 맞춤";
+"skyMode.clock" = "현지 시간에 맞춤";
+"skyMode.night" = "밤";

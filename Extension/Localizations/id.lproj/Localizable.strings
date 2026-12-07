@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Fajar";
+"skyMode.day" = "Siang";
+"skyMode.goldenHour" = "Jam emas";
+"skyMode.sunset" = "Matahari terbenam";
+"skyMode.blueHour" = "Jam biru";
+"skyMode.label" = "Mode Langit";
+"skyMode.system" = "Ikuti Tampilan macOS";
+"skyMode.clock" = "Ikuti Waktu Setempat";
+"skyMode.night" = "Malam";

@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Αυγή";
+"skyMode.day" = "Ημέρα";
+"skyMode.goldenHour" = "Χρυσή ώρα";
+"skyMode.sunset" = "Ηλιοβασίλεμα";
+"skyMode.blueHour" = "Μπλε ώρα";
+"skyMode.label" = "Λειτουργία ουρανού";
+"skyMode.system" = "Σύμφωνα με την εμφάνιση του macOS";
+"skyMode.clock" = "Σύμφωνα με την τοπική ώρα";
+"skyMode.night" = "Νύχτα";

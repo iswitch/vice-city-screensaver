@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Aube";
+"skyMode.day" = "Plein jour";
+"skyMode.goldenHour" = "Heure dorée";
+"skyMode.sunset" = "Coucher du soleil";
+"skyMode.blueHour" = "Heure bleue";
+"skyMode.label" = "Ciel";
+"skyMode.system" = "Selon l’apparence de macOS";
+"skyMode.clock" = "Selon l’heure locale";
+"skyMode.night" = "Nuit";

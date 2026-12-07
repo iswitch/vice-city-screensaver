@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Alvorada";
+"skyMode.day" = "Dia";
+"skyMode.goldenHour" = "Hora dourada";
+"skyMode.sunset" = "Pôr do sol";
+"skyMode.blueHour" = "Hora azul";
+"skyMode.label" = "Modo do céu";
+"skyMode.system" = "Seguir o aspeto do macOS";
+"skyMode.clock" = "Seguir a hora local";
+"skyMode.night" = "Noite";

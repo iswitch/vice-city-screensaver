@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Dageraad";
+"skyMode.day" = "Dag";
+"skyMode.goldenHour" = "Gouden uur";
+"skyMode.sunset" = "Zonsondergang";
+"skyMode.blueHour" = "Blauwe uur";
+"skyMode.label" = "Luchtmodus";
+"skyMode.system" = "Volg macOS-weergave";
+"skyMode.clock" = "Volg lokale tijd";
+"skyMode.night" = "Nacht";

@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Şafak";
+"skyMode.day" = "Gündüz";
+"skyMode.goldenHour" = "Altın saat";
+"skyMode.sunset" = "Gün batımı";
+"skyMode.blueHour" = "Mavi saat";
+"skyMode.label" = "Gökyüzü Modu";
+"skyMode.system" = "macOS Görünümünü İzle";
+"skyMode.clock" = "Yerel Saati İzle";
+"skyMode.night" = "Gece";

@@ -1,0 +1,9 @@
+"skyMode.dawn" = "Svítání";
+"skyMode.day" = "Den";
+"skyMode.goldenHour" = "Zlatá hodina";
+"skyMode.sunset" = "Západ slunce";
+"skyMode.blueHour" = "Modrá hodina";
+"skyMode.label" = "Režim oblohy";
+"skyMode.system" = "Podle vzhledu macOS";
+"skyMode.clock" = "Podle místního času";
+"skyMode.night" = "Noc";

@@ -1,0 +1,9 @@
+"skyMode.dawn" = "夜明け";
+"skyMode.day" = "日中";
+"skyMode.goldenHour" = "ゴールデンアワー";
+"skyMode.sunset" = "夕焼け";
+"skyMode.blueHour" = "ブルーアワー";
+"skyMode.label" = "空";
+"skyMode.system" = "macOSの外観に合わせる";
+"skyMode.clock" = "現地時刻に合わせる";
+"skyMode.night" = "夜";

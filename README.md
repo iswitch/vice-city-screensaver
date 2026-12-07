@@ -1,0 +1,59 @@
+# Vice City Canopy
+
+A real-time Metal screen saver and matching desktop wallpaper for macOS. Glide through rows of 3D palms under a tropical sky. When you return to your desktop, the camera eases to a stop and the wallpaper holds the final frame.
+
+![Vice City Canopy at sunset, with 3D palms framing a pink and orange sky](docs/screenshots/sunset.jpg)
+
+## Install
+
+**Requires macOS 26 or later.** Tested on macOS 27.2.1 on Apple silicon with two displays. The build includes Intel support, which has yet to be verified on hardware.
+
+1. Download **Vice-City-Canopy.dmg** from [Releases](../../releases) when a notarized build is available.
+2. Open the disk image and drag **Vice City Canopy** to **Applications**.
+3. Open **Vice City Canopy** from Applications and click **Use Wallpaper & Screen Saver**. This applies Canopy to all displays and Spaces and saves a backup of the previous wallpaper settings.
+
+You can also select **Vice City Canopy** in **System Settings → Wallpaper**, then open **Screen Saver** from that pane and select **Automatic** to pair it with the desktop.
+
+### Install from source
+
+Install and open the full Xcode app once. In Terminal, from the project folder, run:
+
+```sh
+./install.sh
+```
+
+This builds the app locally, installs it in your user Applications folder, and opens setup. It requires no administrator access, package manager, or external dependencies.
+
+## Sky
+
+| Sky | What it does |
+| --- | --- |
+| **Follow macOS Appearance** | Uses a warm blend in light appearance and a dusk-to-night blend in dark appearance. |
+| **Follow Local Time** | Changes the sky with your local clock, including on the desktop with the camera held still. |
+| **Dawn, Day, Golden Hour, Sunset, Blue Hour, Night** | Keeps the selected sky in both light and dark appearance. |
+
+Choose a preset in **System Settings → Wallpaper → Vice City Canopy → Sky**. The screen saver animates in Metal. After the two-second slowdown, the desktop keeps the last camera position. Follow Local Time updates the sky about every 30 seconds during its gradual palette transitions. The camera, palms, clouds, and sky are rendered live.
+
+| Dawn | Day | Golden Hour |
+| --- | --- | --- |
+| ![Periwinkle sky at dawn](docs/screenshots/dawn.jpg) | ![Turquoise daytime sky](docs/screenshots/day.jpg) | ![Golden hour with coral clouds](docs/screenshots/golden-hour.jpg) |
+| **Sunset** | **Blue Hour** | **Night** |
+| ![Pink and orange sunset behind palms](docs/screenshots/sunset.jpg) | ![Electric blue and violet sky](docs/screenshots/blue-hour.jpg) | ![Dark palm silhouettes below the stars](docs/screenshots/night.jpg) |
+
+The screenshots are frames from the Metal renderer. The settings are available in 31 languages.
+
+## Troubleshooting
+
+- If Canopy doesn’t appear in Wallpaper, open the copy in Applications, click **Open Wallpaper Settings**, and reopen the Wallpaper pane if needed.
+- If another screen saver plays, open **Screen Saver** from Wallpaper settings and select **Automatic**.
+- To remove Canopy, first choose a different wallpaper and screen saver, then move the app from Applications to the Trash. Automatic setup keeps wallpaper backups in `~/Library/Application Support/Vice City Canopy/Backups`.
+
+Canopy integrates with the native wallpaper picker through Apple’s private wallpaper framework. A macOS update can affect registration or the transition from screen saver to desktop.
+
+## Build and package
+
+Run `./tools/build.sh` to build the universal app into `dist/`. Run `./tools/package.sh` to build a disk image. Local builds use an ad hoc signature. For a public build, set `DEVELOPER_ID_APPLICATION` to a Developer ID Application signing identity when packaging, then [notarize and staple the disk image](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow) before uploading it to Releases.
+
+## Credits
+
+An independent fan project inspired by the color and atmosphere of Vice City. The models and procedural gradients in this project are original. The wallpaper settings bridge is based on [Phosphene](https://github.com/kageroumado/phosphene), with its [MIT notice](Extension/LICENSE-Phosphene) included. See the [project license](LICENSE).
