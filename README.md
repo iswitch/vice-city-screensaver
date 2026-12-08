@@ -2,7 +2,9 @@
 
 A real-time Metal screen saver and matching desktop wallpaper for macOS. Glide through rows of 3D palms under a tropical sky. When you return to your desktop, the camera eases to a stop and the wallpaper holds the final frame.
 
-![Vice City Screensaver at sunset, with 3D palms framing a pink and orange sky](docs/screenshots/sunset.jpg)
+![Animated preview of Vice City Screensaver gliding through 3D palms at sunset](docs/preview.webp)
+
+[Download the 9-second demo (MP4)](docs/preview.mp4?raw=true)
 
 ## System requirements
 
