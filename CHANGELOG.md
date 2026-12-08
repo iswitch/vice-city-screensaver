@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed an issue where the desktop could keep the night sky after waking from sleep in Follow Local Time mode.
+
 ## 1.0.0
 
 - Native macOS wallpaper and screen saver with a live Metal scene, 3D palms, and multi-display support.
