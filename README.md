@@ -4,11 +4,16 @@ A real-time Metal screen saver and matching desktop wallpaper for macOS. Glide t
 
 ![Vice City Screensaver at sunset, with 3D palms framing a pink and orange sky](docs/screenshots/sunset.jpg)
 
+## System requirements
+
+- **macOS 26.0 (Tahoe) or later**
+- **A Metal-capable Mac** with Apple silicon (`arm64`) or Intel (`x86_64`). The DMG includes both architectures.
+
+Tested on Apple silicon with macOS 27.2.1 and two displays. Intel hardware testing is pending.
+
 ## Install
 
-**Requires macOS 26 or later.** Tested on macOS 27.2.1 on Apple silicon with two displays. The build includes Intel support, which has yet to be verified on hardware.
-
-1. Download **Vice-City-Screensaver.dmg** from [Releases](../../releases) when a notarized build is available.
+1. Download **Vice-City-Screensaver.dmg** from [Releases](../../releases).
 2. Open the disk image and drag **Vice City Screensaver** to **Applications**.
 3. Open **Vice City Screensaver** from Applications and click **Use Wallpaper & Screen Saver**. This applies Vice City Screensaver to all displays and Spaces and saves a backup of the previous wallpaper settings.
 
