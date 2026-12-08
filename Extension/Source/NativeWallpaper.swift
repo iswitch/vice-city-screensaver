@@ -286,6 +286,8 @@ private final class CanopyDesktop {
 }
 
 private final class CanopyOutput: NSObject {
+    private static let slowdownDuration = 2.0
+
     private struct Buffer {
         let image: IOSurfaceRef
         let texture: MTLTexture
@@ -316,6 +318,7 @@ private final class CanopyOutput: NSObject {
     private let display: UInt32
     private let phaseKey: String?
     private var clock: CADisplayLink?
+    private var slowdownTimer: Timer?
     private var idleSkyTimer: Timer?
     private var rendering: Set<IOSurfaceID> = []
     private var generation = 0
@@ -378,11 +381,16 @@ private final class CanopyOutput: NSObject {
         updateIdleSkyTimer()
     }
 
-    deinit { idleSkyTimer?.invalidate() }
+    deinit {
+        slowdownTimer?.invalidate()
+        idleSkyTimer?.invalidate()
+    }
 
     func setRunning(_ state: Bool) {
         let goal = state ? 1.0 : 0.0
         guard targetSpeed != goal else { return }
+        slowdownTimer?.invalidate()
+        slowdownTimer = nil
         startSpeed = speed
         targetSpeed = goal
         speedStart = CACurrentMediaTime()
@@ -401,6 +409,19 @@ private final class CanopyOutput: NSObject {
             clock = link
             link.add(to: .main, forMode: .common)
         }
+        if !state, clock != nil {
+            // After sleep the display link can stop delivering frames before the slowdown completes.
+            // Give the final GPU frame time to present, then restore idle updates if it never arrives.
+            let timer = Timer(timeInterval: Self.slowdownDuration + 0.25, repeats: false) { [weak self] _ in
+                guard let self, self.clock != nil, self.targetSpeed == 0 else { return }
+                self.freeze()
+                self.clockSkyHour = self.skyMode == .clock ? CanopySkyMode.localHour : nil
+                do { try self.render(wait: true) }
+                catch { log.error("Desktop redraw after stalled slowdown failed on display=\(self.display)") }
+            }
+            slowdownTimer = timer
+            RunLoop.main.add(timer, forMode: .common)
+        }
         updateIdleSkyTimer()
     }
 
@@ -408,6 +429,8 @@ private final class CanopyOutput: NSObject {
         guard clock != nil || speed != 0 || targetSpeed != 0 else { return }
         // A GPU frame still in flight belongs to the previous presentation and must not replace the visible frame.
         generation += 1
+        slowdownTimer?.invalidate()
+        slowdownTimer = nil
         clock?.invalidate()
         clock = nil
         speed = 0
@@ -463,7 +486,7 @@ private final class CanopyOutput: NSObject {
         guard rendering.count < 2 else { return }
         let now = link.targetTimestamp
         let elapsed = max(0, now - speedStart)
-        let duration = targetSpeed == 0 ? 2.0 : 1.2
+        let duration = targetSpeed == 0 ? Self.slowdownDuration : 1.2
         let fraction = min(1, elapsed / duration)
         let previousSpeed = speed
         let eased = fraction * fraction * (3 - 2 * fraction)
