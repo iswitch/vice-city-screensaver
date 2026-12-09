@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- The screen saver now resumes animation if it stops drawing frames on the lock screen after waking from sleep.
+
 ## 1.0.1
 
 - Fixed an issue where the desktop could keep the night sky after waking from sleep in Follow Local Time mode.

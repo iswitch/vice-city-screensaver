@@ -8,6 +8,10 @@ import Security
 
 private let log = Logger(subsystem: "local.vicecity.canopy.native", category: "wallpaper")
 
+private func screen(for display: UInt32) -> NSScreen? {
+    NSScreen.screens.first { ($0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value == display }
+}
+
 @main
 final class CanopyNativeExtension: NSObject, AppExtension {
     required override init() {
@@ -218,7 +222,7 @@ private final class CanopyDesktop {
         let preview = property("isPreview", in: request) as? Bool ?? false
         let key = preview ? display | 0x80000000 : display
         if let uuid = property("id", in: id) as? UUID { ids[uuid] = key }
-        let screen = NSScreen.screens.first { ($0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value == display }
+        let screen = screen(for: display)
         let size = property("size", in: destination) as? CGSize ?? screen?.frame.size ?? CGSize(width: 1280, height: 720)
         let scale = property("scaleFactor", in: destination) as? CGFloat ?? screen?.backingScaleFactor ?? 1
 
@@ -236,7 +240,7 @@ private final class CanopyDesktop {
             output.setSkyMode(sky)
         } else {
             outputs[key]?.freeze()
-            output = try CanopyOutput(display: display, size: size, scale: scale, screen: screen, renderer: renderer,
+            output = try CanopyOutput(display: display, size: size, scale: scale, renderer: renderer,
                                       dark: dark, preview: preview, skyMode: sky)
             outputs[key] = output
         }
@@ -314,10 +318,10 @@ private final class CanopyOutput: NSObject {
     private let renderer: CanopyRenderer
     private var buffers: [Buffer]
     private let attachments: CanopyAttachments
-    private let screen: NSScreen?
     private let display: UInt32
     private let phaseKey: String?
     private var clock: CADisplayLink?
+    private var frameWatchdog: Timer?
     private var slowdownTimer: Timer?
     private var idleSkyTimer: Timer?
     private var rendering: Set<IOSurfaceID> = []
@@ -342,10 +346,9 @@ private final class CanopyOutput: NSObject {
     private(set) var image: IOSurfaceRef?
     private var phase: Double
 
-    init(display: UInt32, size: CGSize, scale: CGFloat, screen: NSScreen?, renderer: CanopyRenderer,
+    init(display: UInt32, size: CGSize, scale: CGFloat, renderer: CanopyRenderer,
          dark: Bool, preview: Bool, skyMode: CanopySkyMode = .system) throws {
         self.renderer = renderer
-        self.screen = screen
         self.display = display
         let uuid = CGDisplayCreateUUIDFromDisplayID(display)?.takeRetainedValue()
         let key = uuid.map { "HeldPhase.\(CFUUIDCreateString(nil, $0) as String)" } ?? "HeldPhase.\(display)"
@@ -382,6 +385,7 @@ private final class CanopyOutput: NSObject {
     }
 
     deinit {
+        frameWatchdog?.invalidate()
         slowdownTimer?.invalidate()
         idleSkyTimer?.invalidate()
     }
@@ -389,6 +393,8 @@ private final class CanopyOutput: NSObject {
     func setRunning(_ state: Bool) {
         let goal = state ? 1.0 : 0.0
         guard targetSpeed != goal else { return }
+        frameWatchdog?.invalidate()
+        frameWatchdog = nil
         slowdownTimer?.invalidate()
         slowdownTimer = nil
         startSpeed = speed
@@ -398,16 +404,31 @@ private final class CanopyOutput: NSObject {
         if !state {
             log.notice("Slowing display=\(self.display) context=\(self.context.contextId) scene=\(self.presentedPhase)")
         }
-        if clock == nil, let screen {
-            sampleStart = 0
-            sampleFrames = 0
-            sampleLongestInterval = 0
-            presentedAt = 0
-            let link = screen.displayLink(target: self, selector: #selector(tick(_:)))
-            let rate = Float(max(screen.maximumFramesPerSecond, 60))
-            link.preferredFrameRateRange = CAFrameRateRange(minimum: rate / 2, maximum: rate, preferred: rate)
-            clock = link
-            link.add(to: .main, forMode: .common)
+        if state {
+            if clock == nil, let screen = screen(for: display) { startDisplayLink(on: screen) }
+            let timer = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
+                guard let self, self.targetSpeed > 0 else { return }
+                let now = CACurrentMediaTime()
+                guard now - max(self.presentedAt, self.speedStart) >= 1,
+                      CGDisplayIsAsleep(self.display) == 0, let screen = screen(for: self.display) else { return }
+
+                // A sleep cycle can stall the display link or leave IOSurfaces retained by the compositor.
+                // Resume from the last visible frame with a fresh link and a reusable surface.
+                self.generation += 1
+                self.phase = self.presentedPhase
+                if self.skyMode == .clock { self.clockSkyHour = self.presentedSkyHour ?? self.clockSkyHour }
+                self.startSpeed = self.speed
+                self.speedStart = now
+                self.previousTime = now
+                self.startDisplayLink(on: screen)
+                log.notice("Restarted stalled animation display=\(self.display) context=\(self.context.contextId)")
+                if self.rendering.count < 2 {
+                    do { try self.render(wait: false, replaceRetainedSurface: true) }
+                    catch { log.error("Screen saver recovery frame failed on display=\(self.display)") }
+                }
+            }
+            frameWatchdog = timer
+            RunLoop.main.add(timer, forMode: .common)
         }
         if !state, clock != nil {
             // After sleep the display link can stop delivering frames before the slowdown completes.
@@ -425,10 +446,25 @@ private final class CanopyOutput: NSObject {
         updateIdleSkyTimer()
     }
 
+    private func startDisplayLink(on screen: NSScreen) {
+        clock?.invalidate()
+        sampleStart = 0
+        sampleFrames = 0
+        sampleLongestInterval = 0
+        presentedAt = 0
+        let link = screen.displayLink(target: self, selector: #selector(tick(_:)))
+        let rate = Float(max(screen.maximumFramesPerSecond, 60))
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: rate / 2, maximum: rate, preferred: rate)
+        clock = link
+        link.add(to: .main, forMode: .common)
+    }
+
     func freeze() {
         guard clock != nil || speed != 0 || targetSpeed != 0 else { return }
         // A GPU frame still in flight belongs to the previous presentation and must not replace the visible frame.
         generation += 1
+        frameWatchdog?.invalidate()
+        frameWatchdog = nil
         slowdownTimer?.invalidate()
         slowdownTimer = nil
         clock?.invalidate()
@@ -483,7 +519,7 @@ private final class CanopyOutput: NSObject {
     }
 
     @objc private func tick(_ link: CADisplayLink) {
-        guard rendering.count < 2 else { return }
+        guard link === clock, rendering.count < 2 else { return }
         let now = link.targetTimestamp
         let elapsed = max(0, now - speedStart)
         let duration = targetSpeed == 0 ? Self.slowdownDuration : 1.2
@@ -505,7 +541,7 @@ private final class CanopyOutput: NSObject {
         } catch { log.error("Render failed on display=\(self.display)") }
     }
 
-    private func render(wait: Bool) throws {
+    private func render(wait: Bool, replaceRetainedSurface: Bool = false) throws {
         // The remote compositor can hold a surface for multiple refreshes. Skip it even after the ring wraps.
         let available = (0..<buffers.count).lazy.map { (self.cursor + $0) % self.buffers.count }.filter {
             let surface = self.buffers[$0].image
@@ -514,8 +550,8 @@ private final class CanopyOutput: NSObject {
         let index: Int
         if let reusable = available.first(where: { !IOSurfaceIsInUse(buffers[$0].image) }) {
             index = reusable
-        } else if wait, let replacement = available.first {
-            // A still frame may be the only update. Replace a retained slot instead of dropping the redraw.
+        } else if wait || replaceRetainedSurface, let replacement = available.first {
+            // Still frames and stall recovery must be able to present even while the compositor retains old surfaces.
             index = replacement
             let texture = buffers[index].texture
             buffers[index] = try Buffer(device: renderer.device, width: texture.width, height: texture.height)
