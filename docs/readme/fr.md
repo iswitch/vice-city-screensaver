@@ -1,6 +1,6 @@
 # Vice City Screensaver
 
-[English](../../README.md) · [Русский](ru.md) · [Українська](uk.md) · [Deutsch](de.md) · [Español](es.md) · **Français** · [日本語](ja.md) · [简体中文](zh-Hans.md)
+[English](../../README.md) · [Deutsch](de.md) · [Español](es.md) · **Français** · [Italiano](it.md) · [日本語](ja.md) · [Polski](pl.md) · [Português (Brasil)](pt-BR.md) · [Português (Portugal)](pt-PT.md) · [Русский](ru.md) · [Türkçe](tr.md) · [Українська](uk.md) · [简体中文](zh-Hans.md)
 
 Un économiseur d’écran et un fond d’écran dynamique pour Mac, inspirés des avenues bordées de palmiers et des couchers de soleil de **GTA 6**.
 
@@ -39,4 +39,4 @@ Ouvrez **Vice City Screensaver** et cliquez sur **« Rechercher des mises à jo
 
 ---
 
-Un projet indépendant de fans, avec des palmiers en 3D et des ciels originaux. L’intégration aux réglages du fond d’écran repose sur [Phosphene](https://github.com/kageroumado/phosphene). [Licence](../../LICENSE)
+Un projet indépendant de fans, avec des palmiers en 3D et des ciels originaux. Une partie du code qui affiche les options dans les réglages du fond d’écran s’appuie sur [Phosphene](https://github.com/kageroumado/phosphene). [Licence](../../LICENSE)

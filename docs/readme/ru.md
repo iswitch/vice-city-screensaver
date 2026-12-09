@@ -1,6 +1,6 @@
 # Vice City Screensaver
 
-[English](../../README.md) · **Русский** · [Українська](uk.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [日本語](ja.md) · [简体中文](zh-Hans.md)
+[English](../../README.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Italiano](it.md) · [日本語](ja.md) · [Polski](pl.md) · [Português (Brasil)](pt-BR.md) · [Português (Portugal)](pt-PT.md) · **Русский** · [Türkçe](tr.md) · [Українська](uk.md) · [简体中文](zh-Hans.md)
 
 Заставка и динамические обои для Mac, вдохновлённые пальмовыми аллеями и красками закатов **GTA 6**.
 
@@ -39,4 +39,4 @@
 
 ---
 
-Независимый фанатский проект с авторскими 3D-пальмами и небом. Для интеграции с настройками обоев использован [Phosphene](https://github.com/kageroumado/phosphene). [Лицензия](../../LICENSE)
+Независимый фанатский проект с авторскими 3D-пальмами и небом. Для отображения параметров в разделе «Обои» использован код на основе [Phosphene](https://github.com/kageroumado/phosphene). [Лицензия](../../LICENSE)

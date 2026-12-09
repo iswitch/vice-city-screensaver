@@ -1,6 +1,6 @@
 # Vice City Screensaver
 
-**English** · [Русский](docs/readme/ru.md) · [Українська](docs/readme/uk.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [日本語](docs/readme/ja.md) · [简体中文](docs/readme/zh-Hans.md)
+**English** · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [Italiano](docs/readme/it.md) · [日本語](docs/readme/ja.md) · [Polski](docs/readme/pl.md) · [Português (Brasil)](docs/readme/pt-BR.md) · [Português (Portugal)](docs/readme/pt-PT.md) · [Русский](docs/readme/ru.md) · [Türkçe](docs/readme/tr.md) · [Українська](docs/readme/uk.md) · [简体中文](docs/readme/zh-Hans.md)
 
 A Mac screen saver and dynamic wallpaper inspired by the palm-lined streets and sunset colors of **GTA 6**.
 
@@ -39,4 +39,4 @@ Open **Vice City Screensaver** and click **Check for Updates…**. If you’re o
 
 ---
 
-An independent fan project with original 3D palms and skies. The wallpaper integration is based on [Phosphene](https://github.com/kageroumado/phosphene). [License](LICENSE)
+An independent fan project with original 3D palms and skies. Part of the code that presents the options in macOS Wallpaper settings is based on [Phosphene](https://github.com/kageroumado/phosphene). [License](LICENSE)

@@ -1,6 +1,6 @@
 # Vice City Screensaver
 
-[English](../../README.md) · [Русский](ru.md) · **Українська** · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [日本語](ja.md) · [简体中文](zh-Hans.md)
+[English](../../README.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Italiano](it.md) · [日本語](ja.md) · [Polski](pl.md) · [Português (Brasil)](pt-BR.md) · [Português (Portugal)](pt-PT.md) · [Русский](ru.md) · [Türkçe](tr.md) · **Українська** · [简体中文](zh-Hans.md)
 
 Заставка й динамічні шпалери для Mac, натхненні пальмовими алеями та барвами заходу сонця у **GTA 6**.
 
@@ -39,4 +39,4 @@
 
 ---
 
-Незалежний фанатський проєкт з авторськими 3D-пальмами й небом. Інтеграція з параметрами шпалер ґрунтується на [Phosphene](https://github.com/kageroumado/phosphene). [Ліцензія](../../LICENSE)
+Незалежний фанатський проєкт з авторськими 3D-пальмами й небом. Для показу параметрів у розділі «Шпалери» використано код на основі [Phosphene](https://github.com/kageroumado/phosphene). [Ліцензія](../../LICENSE)

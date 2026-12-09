@@ -1,6 +1,6 @@
 # Vice City Screensaver
 
-[English](../../README.md) · [Русский](ru.md) · [Українська](uk.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [日本語](ja.md) · **简体中文**
+[English](../../README.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Italiano](it.md) · [日本語](ja.md) · [Polski](pl.md) · [Português (Brasil)](pt-BR.md) · [Português (Portugal)](pt-PT.md) · [Русский](ru.md) · [Türkçe](tr.md) · [Українська](uk.md) · **简体中文**
 
 一款为 Mac 制作的屏幕保护程序和动态墙纸，灵感来自 **GTA 6** 中的棕榈大道和落日余晖。
 
@@ -39,4 +39,4 @@
 
 ---
 
-这是一个独立的粉丝项目，棕榈树的 3D 模型和天空均为原创。墙纸设置集成基于 [Phosphene](https://github.com/kageroumado/phosphene)。 [许可证](../../LICENSE)
+这是一个独立的粉丝项目，棕榈树的 3D 模型和天空均为原创。在墙纸设置中显示选项的部分代码参考了 [Phosphene](https://github.com/kageroumado/phosphene)。 [许可证](../../LICENSE)

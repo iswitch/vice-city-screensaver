@@ -1,6 +1,6 @@
 # Vice City Screensaver
 
-[English](../../README.md) · [Русский](ru.md) · [Українська](uk.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · **日本語** · [简体中文](zh-Hans.md)
+[English](../../README.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [Italiano](it.md) · **日本語** · [Polski](pl.md) · [Português (Brasil)](pt-BR.md) · [Português (Portugal)](pt-PT.md) · [Русский](ru.md) · [Türkçe](tr.md) · [Українська](uk.md) · [简体中文](zh-Hans.md)
 
 **GTA 6** のヤシ並木と夕焼けの色に着想を得た、Mac 用のスクリーンセーバとダイナミック壁紙です。
 
@@ -39,4 +39,4 @@
 
 ---
 
-独立したファンプロジェクトです。ヤシの 3D モデルと空はオリジナルで制作しました。壁紙設定との連携には [Phosphene](https://github.com/kageroumado/phosphene) を使用しています。 [ライセンス](../../LICENSE)
+独立したファンプロジェクトです。ヤシの 3D モデルと空はオリジナルで制作しました。壁紙設定に選択肢を表示するコードの一部は [Phosphene](https://github.com/kageroumado/phosphene) をもとにしています。 [ライセンス](../../LICENSE)

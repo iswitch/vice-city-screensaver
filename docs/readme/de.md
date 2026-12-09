@@ -1,6 +1,6 @@
 # Vice City Screensaver
 
-[English](../../README.md) · [Русский](ru.md) · [Українська](uk.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [日本語](ja.md) · [简体中文](zh-Hans.md)
+[English](../../README.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [Italiano](it.md) · [日本語](ja.md) · [Polski](pl.md) · [Português (Brasil)](pt-BR.md) · [Português (Portugal)](pt-PT.md) · [Русский](ru.md) · [Türkçe](tr.md) · [Українська](uk.md) · [简体中文](zh-Hans.md)
 
 Ein Bildschirmschoner und ein dynamisches Hintergrundbild für den Mac, inspiriert von den Palmenalleen und Sonnenuntergängen in **GTA 6**.
 
@@ -39,4 +39,4 @@ Damit sind Hintergrundbild und Bildschirmschoner auf allen Displays und in allen
 
 ---
 
-Ein unabhängiges Fanprojekt mit eigens gestalteten 3D-Palmen und Himmeln. Die Anbindung an die Hintergrundeinstellungen basiert auf [Phosphene](https://github.com/kageroumado/phosphene). [Lizenz](../../LICENSE)
+Ein unabhängiges Fanprojekt mit eigens gestalteten 3D-Palmen und Himmeln. Ein Teil des Codes für die Anzeige der Optionen in den macOS-Hintergrundeinstellungen basiert auf [Phosphene](https://github.com/kageroumado/phosphene). [Lizenz](../../LICENSE)
