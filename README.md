@@ -15,7 +15,7 @@ Tested on Apple silicon with macOS 27.2.1 and two displays. Intel hardware testi
 
 ## Install
 
-1. Download **Vice-City-Screensaver.dmg** from [Releases](../../releases).
+1. Download **Vice-City-Screensaver.dmg** from the [latest release](https://github.com/iswitch/vice-city-screensaver/releases/latest).
 2. Open the disk image and drag **Vice City Screensaver** to **Applications**.
 3. Open **Vice City Screensaver** from Applications and click **Use Wallpaper & Screen Saver**. This applies Vice City Screensaver to all displays and Spaces and saves a backup of the previous wallpaper settings.
 
