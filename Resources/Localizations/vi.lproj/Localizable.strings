@@ -1,0 +1,12 @@
+"intro" = "Dùng Vice City làm hình nền và trình bảo vệ màn hình trên tất cả màn hình và không gian làm việc.";
+"apply" = "Bật hình nền và trình bảo vệ màn hình";
+"settings" = "Mở cài đặt hình nền";
+"updates" = "Kiểm tra bản cập nhật…";
+"cancel" = "Hủy";
+"close" = "Đóng";
+"error.title" = "Không thể bật Vice City";
+"error.recovery" = "Chọn Vice City Screensaver trong cài đặt hình nền. Sau đó mở cài đặt trình bảo vệ màn hình và chọn Tự động.";
+"error.store" = "Phiên bản macOS này lưu cài đặt hình nền ở định dạng khác.";
+"error.changed" = "Cài đặt hình nền đã thay đổi trong quá trình thiết lập. Hãy đóng Cài đặt hệ thống rồi thử lại.";
+"error.registration" = "macOS không thể đăng ký phần mở rộng hình nền.";
+"quit" = "Thoát Vice City Screensaver";

@@ -1,0 +1,12 @@
+"intro" = "Używaj Vice City jako tapety i wygaszacza ekranu na wszystkich wyświetlaczach i biurkach.";
+"apply" = "Włącz tapetę i wygaszacz ekranu";
+"settings" = "Otwórz ustawienia tapety";
+"updates" = "Sprawdź uaktualnienia…";
+"cancel" = "Anuluj";
+"close" = "Zamknij";
+"error.title" = "Nie udało się włączyć Vice City";
+"error.recovery" = "W ustawieniach tapety wybierz Vice City Screensaver. Następnie otwórz ustawienia wygaszacza ekranu i wybierz opcję Automatycznie.";
+"error.store" = "Ta wersja macOS zapisuje ustawienia tapety w innym formacie.";
+"error.changed" = "Ustawienia tapety zmieniły się podczas konfiguracji. Zamknij Ustawienia systemowe i spróbuj ponownie.";
+"error.registration" = "macOS nie zarejestrował rozszerzenia tapety.";
+"quit" = "Zakończ Vice City Screensaver";

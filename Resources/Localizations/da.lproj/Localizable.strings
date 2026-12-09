@@ -1,0 +1,12 @@
+"intro" = "Brug Vice City som baggrund og skærmskåner på alle skærme og skriveborde.";
+"apply" = "Brug som baggrund og skærmskåner";
+"settings" = "Åbn indstillinger til baggrund";
+"updates" = "Søg efter opdateringer…";
+"cancel" = "Annuller";
+"close" = "Luk";
+"error.title" = "Vice City kunne ikke aktiveres";
+"error.recovery" = "Vælg Vice City Screensaver i baggrundsindstillingerne. Åbn derefter indstillingerne til skærmskåneren, og vælg Automatisk.";
+"error.store" = "Denne version af macOS gemmer baggrundsindstillinger i et andet format.";
+"error.changed" = "Baggrundsindstillingerne blev ændret under indstillingen. Luk Systemindstillinger, og prøv igen.";
+"error.registration" = "macOS kunne ikke registrere baggrundsudvidelsen.";
+"quit" = "Slut Vice City Screensaver";

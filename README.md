@@ -21,6 +21,10 @@ Tested on Apple silicon with macOS 27.2.1 and two displays. Intel hardware testi
 
 You can also select **Vice City Screensaver** in **System Settings → Wallpaper**, then open **Screen Saver** from that pane and select **Automatic** to pair it with the desktop.
 
+### Updates
+
+In version 1.0.3 and later, open **Vice City Screensaver** from Applications and click **Check for Updates…**. You can also opt in to automatic checks while the setup app is open. Sparkle shows the release notes and installs the signed update in place. If you have version 1.0.2 or earlier, replace it manually with the first update-enabled release.
+
 ### Install from source
 
 Install and open the full Xcode app once. In Terminal, from the project folder, run:
@@ -29,7 +33,7 @@ Install and open the full Xcode app once. In Terminal, from the project folder, 
 ./install.sh
 ```
 
-This builds the app locally, installs it in your user Applications folder, and opens setup. It requires no administrator access, package manager, or external dependencies.
+This builds the app locally, installs it in your user Applications folder, and opens setup. The first build downloads a checksum-verified copy of Sparkle. Later builds reuse the cached archive.
 
 ## Sky
 
@@ -60,6 +64,20 @@ Vice City Screensaver integrates with the native wallpaper picker through Apple�
 ## Build and package
 
 Run `./tools/build.sh` to build the universal app into `dist/`. Run `./tools/package.sh` to build a disk image. Local builds use an ad hoc signature. For a public build, set `DEVELOPER_ID_APPLICATION` to a Developer ID Application signing identity when packaging, then [notarize and staple the disk image](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow) before uploading it to Releases.
+
+### Publish an update
+
+After notarizing and stapling the final **Vice-City-Screensaver.dmg**, put it in a fresh directory with the approved release notes in **Vice-City-Screensaver.md**. From the project root, generate the signed feed using the same Sparkle distribution as the app. Set `release_dir` to that directory.
+
+```sh
+version=$(plutil -extract CFBundleShortVersionString raw AppInfo.plist)
+tar -xf Build/Sparkle-2.10.1.tar.xz -C Build ./bin/generate_appcast
+Build/bin/generate_appcast --account vice-city-screensaver --maximum-deltas 0 \
+  --download-url-prefix "https://github.com/iswitch/vice-city-screensaver/releases/download/v$version/" \
+  --embed-release-notes "$release_dir"
+```
+
+Upload **appcast.xml** and the exact DMG it signs to the same GitHub release. The application follows the latest release for the feed, and each feed entry links to its version-specific DMG. The private signing key stays in the maintainer’s macOS Keychain.
 
 ## Credits
 

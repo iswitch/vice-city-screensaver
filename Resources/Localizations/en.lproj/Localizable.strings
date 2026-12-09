@@ -1,0 +1,12 @@
+"intro" = "Use Vice City as your wallpaper and screen saver on all displays and Spaces.";
+"apply" = "Use Wallpaper & Screen Saver";
+"settings" = "Open Wallpaper Settings";
+"updates" = "Check for Updates…";
+"cancel" = "Cancel";
+"close" = "Close";
+"error.title" = "Couldn’t apply Vice City";
+"error.recovery" = "In Wallpaper settings, choose Vice City Screensaver. Then open Screen Saver and select Automatic.";
+"error.store" = "This version of macOS stores wallpaper settings differently.";
+"error.changed" = "Wallpaper settings changed during setup. Close System Settings and try again.";
+"error.registration" = "macOS couldn’t register the wallpaper extension.";
+"quit" = "Quit Vice City Screensaver";

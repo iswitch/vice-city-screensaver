@@ -1,0 +1,12 @@
+"intro" = "Käytä Vice Cityä taustakuvana ja näytönsäästäjänä kaikilla näytöillä ja työpöydillä.";
+"apply" = "Ota taustakuva ja näytönsäästäjä käyttöön";
+"settings" = "Avaa taustakuva-asetukset";
+"updates" = "Tarkista päivitykset…";
+"cancel" = "Kumoa";
+"close" = "Sulje";
+"error.title" = "Vice Cityn käyttöönotto epäonnistui";
+"error.recovery" = "Valitse taustakuva-asetuksissa Vice City Screensaver. Avaa sitten näytönsäästäjän asetukset ja valitse Automaattinen.";
+"error.store" = "Tämä macOS-versio tallentaa taustakuva-asetukset eri muodossa.";
+"error.changed" = "Taustakuva-asetuksia muutettiin käyttöönoton aikana. Sulje Järjestelmäasetukset ja yritä uudelleen.";
+"error.registration" = "macOS ei voinut rekisteröidä taustakuvalaajennusta.";
+"quit" = "Lopeta Vice City Screensaver";

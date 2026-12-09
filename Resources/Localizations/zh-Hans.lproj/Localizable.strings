@@ -1,0 +1,12 @@
+"intro" = "在所有显示器和桌面空间中使用 Vice City 墙纸和屏幕保护程序。";
+"apply" = "设为墙纸和屏幕保护程序";
+"settings" = "打开墙纸设置";
+"updates" = "检查更新…";
+"cancel" = "取消";
+"close" = "关闭";
+"error.title" = "无法启用 Vice City";
+"error.recovery" = "在墙纸设置中选择 Vice City Screensaver，然后打开屏幕保护程序设置并选择“自动”。";
+"error.store" = "此版本的 macOS 使用不同的格式储存墙纸设置。";
+"error.changed" = "设置期间墙纸设置已更改。请关闭“系统设置”并重试。";
+"error.registration" = "macOS 无法注册墙纸扩展。";
+"quit" = "退出 Vice City Screensaver";

@@ -1,4 +1,5 @@
 import AppKit
+import Sparkle
 
 enum ActivationError: LocalizedError {
     case unsupportedStore
@@ -7,52 +8,96 @@ enum ActivationError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unsupportedStore: "This version of macOS stores wallpaper settings differently."
-        case .concurrentChange: "Wallpaper settings changed during setup. Close System Settings and try again."
-        case .registrationFailed: "macOS could not register the wallpaper extension."
+        case .unsupportedStore: NSLocalizedString("error.store", comment: "")
+        case .concurrentChange: NSLocalizedString("error.changed", comment: "")
+        case .registrationFailed: NSLocalizedString("error.registration", comment: "")
         }
     }
 }
 
 @main
-struct CanopySetup {
-    @MainActor static func main() {
+@MainActor
+final class CanopySetup: NSObject, NSApplicationDelegate {
+    private let setup = NSAlert()
+    private let settings = URL(string: "x-apple.systempreferences:com.apple.Wallpaper-Settings.extension")!
+    private let updates = SPUStandardUpdaterController(startingUpdater: false, updaterDelegate: nil, userDriverDelegate: nil)
+
+    static func main() {
         let app = NSApplication.shared
+        let delegate = CanopySetup()
+        app.delegate = delegate
         app.setActivationPolicy(.regular)
-        app.activate()
-        let settings = URL(string: "x-apple.systempreferences:com.apple.Wallpaper-Settings.extension")!
-        let alert = NSAlert()
-        alert.messageText = "Vice City Screensaver"
-        alert.informativeText = "Use the canopy as your wallpaper and screen saver across all displays and Spaces."
-        alert.addButton(withTitle: "Use Wallpaper & Screen Saver")
-        alert.addButton(withTitle: "Open Wallpaper Settings")
-        alert.addButton(withTitle: "Cancel")
-        switch alert.runModal() {
-        case .alertFirstButtonReturn:
-            do {
-                try register()
-                try activate(in: FileManager.default.homeDirectoryForCurrentUser)
-                let restart = Process()
-                restart.executableURL = URL(fileURLWithPath: "/usr/bin/killall")
-                restart.arguments = ["-u", NSUserName(), "WallpaperAgent"]
-                try restart.run()
-                restart.waitUntilExit()
-                NSWorkspace.shared.open(settings)
-            } catch {
-                let message = NSAlert()
-                message.messageText = "Automatic setup couldn’t finish"
-                message.informativeText = error.localizedDescription
-                    + "\n\nChoose Vice City Screensaver in Wallpaper, then open Screen Saver and select Automatic."
-                message.addButton(withTitle: "Open Wallpaper Settings")
-                message.addButton(withTitle: "Close")
-                if message.runModal() == .alertFirstButtonReturn { NSWorkspace.shared.open(settings) }
-            }
-        case .alertSecondButtonReturn:
-            try? register()
+        withExtendedLifetime(delegate) { app.run() }
+    }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        setup.messageText = "Vice City Screensaver"
+        setup.informativeText = NSLocalizedString("intro", comment: "")
+        let apply = setup.addButton(withTitle: NSLocalizedString("apply", comment: ""))
+        let preferences = setup.addButton(withTitle: NSLocalizedString("settings", comment: ""))
+        let check = setup.addButton(withTitle: NSLocalizedString("updates", comment: ""))
+        let cancel = setup.addButton(withTitle: NSLocalizedString("cancel", comment: ""))
+        // NSAlert wires its default target/action during layout. Install ours afterwards.
+        setup.layout()
+        apply.target = self
+        apply.action = #selector(applyWallpaper)
+        apply.keyEquivalent = "\r"
+        preferences.target = self
+        preferences.action = #selector(openSettings)
+        check.target = updates
+        check.action = #selector(SPUStandardUpdaterController.checkForUpdates(_:))
+        check.bind(.enabled, to: updates.updater, withKeyPath: "canCheckForUpdates", options: nil)
+        cancel.target = NSApp
+        cancel.action = #selector(NSApplication.terminate(_:))
+        cancel.keyEquivalent = "\u{1b}"
+        // Sparkle's opt-in prompt also points people to the application menu.
+        let menu = NSMenu()
+        let applicationMenu = NSMenu()
+        menu.addItem(withTitle: "Vice City Screensaver", action: nil, keyEquivalent: "").submenu = applicationMenu
+        let menuCheck = applicationMenu.addItem(withTitle: check.title, action: check.action, keyEquivalent: "")
+        menuCheck.target = updates
+        applicationMenu.addItem(.separator())
+        applicationMenu.addItem(withTitle: NSLocalizedString("quit", comment: ""),
+                                action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q").target = NSApp
+        NSApp.mainMenu = menu
+        // Sparkle needs the normal AppKit event loop while its update windows are open.
+        setup.window.center()
+        setup.window.makeKeyAndOrderFront(nil)
+        NSApp.activate()
+        updates.startUpdater()
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        // Sparkle briefly closes its offer window before presenting download progress.
+        !updates.updater.sessionInProgress
+    }
+
+    @objc private func openSettings() {
+        try? Self.register()
+        NSWorkspace.shared.open(settings)
+        NSApp.terminate(nil)
+    }
+
+    @objc private func applyWallpaper() {
+        do {
+            try Self.register()
+            try Self.activate(in: FileManager.default.homeDirectoryForCurrentUser)
+            let restart = Process()
+            restart.executableURL = URL(fileURLWithPath: "/usr/bin/killall")
+            restart.arguments = ["-u", NSUserName(), "WallpaperAgent"]
+            try restart.run()
+            restart.waitUntilExit()
             NSWorkspace.shared.open(settings)
-        default:
-            break
+        } catch {
+            let message = NSAlert()
+            message.messageText = NSLocalizedString("error.title", comment: "")
+            message.informativeText = error.localizedDescription
+                + "\n\n" + NSLocalizedString("error.recovery", comment: "")
+            message.addButton(withTitle: NSLocalizedString("settings", comment: ""))
+            message.addButton(withTitle: NSLocalizedString("close", comment: ""))
+            if message.runModal() == .alertFirstButtonReturn { NSWorkspace.shared.open(settings) }
         }
+        NSApp.terminate(nil)
     }
 
     private static func register() throws {

@@ -1,0 +1,11 @@
+"Unable to Check For Updates" = "تعذّر التحقق من وجود تحديثات";
+"Quit %1$@, move it into your Applications folder, relaunch it from there and try again." = "أغلق %1$@ وانقله إلى مجلد التطبيقات، ثم افتحه من هناك وحاول مجددًا.";
+"Update Installed" = "تم تثبيت التحديث";
+"Install on Quit" = "التثبيت عند الإنهاء";
+"Version History" = "سجل الإصدارات";
+"%@ %@ is now available—you have %@. Would you like to download it now?" = "يتوفر %@ %@. إصدارك الحالي %@. هل تريد تنزيل التحديث الآن؟";
+"Checking for updates…" = "جارٍ التحقق من وجود تحديثات…";
+"Downloading update…" = "جارٍ تنزيل التحديث…";
+"Extracting update…" = "جارٍ استخراج التحديث…";
+"Installing update…" = "جارٍ تثبيت التحديث…";
+"You’re up to date!" = "لديك أحدث إصدار.";

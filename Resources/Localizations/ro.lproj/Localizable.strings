@@ -1,0 +1,12 @@
+"intro" = "Folosește Vice City ca fundal și screensaver pe toate monitoarele și în toate spațiile de lucru.";
+"apply" = "Activează fundalul și screensaverul";
+"settings" = "Deschide configurările fundalului";
+"updates" = "Caută actualizări…";
+"cancel" = "Renunță";
+"close" = "Închide";
+"error.title" = "Vice City nu a putut fi activat";
+"error.recovery" = "Alege Vice City Screensaver în configurările fundalului. Apoi deschide configurările screensaverului și selectează Automat.";
+"error.store" = "Această versiune de macOS salvează configurările fundalului într-un alt format.";
+"error.changed" = "Configurările fundalului s-au schimbat în timpul configurării. Închide Configurări sistem și încearcă din nou.";
+"error.registration" = "macOS nu a putut înregistra extensia de fundal.";
+"quit" = "Închide Vice City Screensaver";

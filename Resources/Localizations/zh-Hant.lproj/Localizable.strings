@@ -1,0 +1,12 @@
+"intro" = "在所有顯示器和桌面空間使用 Vice City 背景圖片與螢幕保護程式。";
+"apply" = "設為背景圖片與螢幕保護程式";
+"settings" = "打開背景圖片設定";
+"updates" = "檢查更新項目…";
+"cancel" = "取消";
+"close" = "關閉";
+"error.title" = "無法啟用 Vice City";
+"error.recovery" = "在背景圖片設定中選取 Vice City Screensaver，接著打開螢幕保護程式設定並選取「自動」。";
+"error.store" = "此版本的 macOS 使用不同的格式儲存背景圖片設定。";
+"error.changed" = "設定期間背景圖片設定已更改。請關閉「系統設定」並再試一次。";
+"error.registration" = "macOS 無法註冊背景圖片延伸功能。";
+"quit" = "結束 Vice City Screensaver";

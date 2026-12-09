@@ -1,0 +1,12 @@
+"intro" = "Gunakan Vice City sebagai hias latar dan penyelamat skrin pada semua paparan dan ruang kerja.";
+"apply" = "Aktifkan hias latar dan penyelamat skrin";
+"settings" = "Buka seting hias latar";
+"updates" = "Semak kemas kini…";
+"cancel" = "Batal";
+"close" = "Tutup";
+"error.title" = "Vice City tidak dapat diaktifkan";
+"error.recovery" = "Pilih Vice City Screensaver dalam seting hias latar. Kemudian buka seting penyelamat skrin dan pilih Automatik.";
+"error.store" = "Versi macOS ini menyimpan seting hias latar dalam format yang berbeza.";
+"error.changed" = "Seting hias latar berubah semasa persediaan. Tutup Seting Sistem dan cuba lagi.";
+"error.registration" = "macOS tidak dapat mendaftarkan sambungan hias latar.";
+"quit" = "Keluar daripada Vice City Screensaver";

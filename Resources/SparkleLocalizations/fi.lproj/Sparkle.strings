@@ -1,0 +1,7 @@
+"Unable to Check For Updates" = "Päivitysten tarkistus epäonnistui";
+"Quit %1$@, move it into your Applications folder, relaunch it from there and try again." = "Lopeta %1$@, siirrä se Apit-kansioon, avaa se sieltä ja yritä uudelleen.";
+"Update Installed" = "Päivitys asennettu";
+"Install on Quit" = "Asenna lopetettaessa";
+"Version History" = "Versiohistoria";
+"An error occurred while downloading the update. Please try again later." = "Päivityksen lataus epäonnistui. Yritä myöhemmin uudelleen.";
+"Use Finder to copy %1$@ to the Applications folder, relaunch it from there, and try again." = "Kopioi %1$@ Finderissa Apit-kansioon, avaa se sieltä ja yritä uudelleen.";

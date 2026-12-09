@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.3
+
+- Check for updates directly from the setup window. You can also enable automatic checks while the app is open.
+- The setup window is now available in 31 languages.
+- The app and disk image have new icons inspired by the wallpaper. The app icon adapts to your macOS icon appearance.
+
+If you’re using 1.0.2 or earlier, install 1.0.3 manually once. You can get future updates from the app.
+
 ## 1.0.2
 
 - The screen saver now resumes animation if it stops drawing frames on the lock screen after waking from sleep.

@@ -1,0 +1,12 @@
+"intro" = "Vice City’yi tüm ekranlarda ve masaüstü alanlarında duvar kâğıdı ve ekran koruyucu olarak kullanın.";
+"apply" = "Duvar kâğıdı ve ekran koruyucuyu etkinleştir";
+"settings" = "Duvar kâğıdı ayarlarını aç";
+"updates" = "Güncellemeleri denetle…";
+"cancel" = "Vazgeç";
+"close" = "Kapat";
+"error.title" = "Vice City etkinleştirilemedi";
+"error.recovery" = "Duvar kâğıdı ayarlarında Vice City Screensaver’ı seçin. Ardından ekran koruyucu ayarlarını açıp Otomatik’i seçin.";
+"error.store" = "Bu macOS sürümü duvar kâğıdı ayarlarını farklı bir biçimde saklıyor.";
+"error.changed" = "Kurulum sırasında duvar kâğıdı ayarları değişti. Sistem Ayarları’nı kapatıp yeniden deneyin.";
+"error.registration" = "macOS duvar kâğıdı genişletmesini kaydedemedi.";
+"quit" = "Vice City Screensaver’dan Çık";

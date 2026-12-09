@@ -1,0 +1,12 @@
+"intro" = "Use Vice City como imagem de fundo e protetor de tela em todos os monitores e espaços.";
+"apply" = "Ativar imagem de fundo e protetor de tela";
+"settings" = "Abrir ajustes da imagem de fundo";
+"updates" = "Buscar atualizações…";
+"cancel" = "Cancelar";
+"close" = "Fechar";
+"error.title" = "Não foi possível ativar o Vice City";
+"error.recovery" = "Escolha Vice City Screensaver nos ajustes da imagem de fundo. Depois, abra os ajustes do protetor de tela e selecione Automático.";
+"error.store" = "Esta versão do macOS usa outro formato para os ajustes da imagem de fundo.";
+"error.changed" = "Os ajustes da imagem de fundo mudaram durante a configuração. Feche os Ajustes do Sistema e tente novamente.";
+"error.registration" = "O macOS não conseguiu registrar a extensão da imagem de fundo.";
+"quit" = "Encerrar Vice City Screensaver";

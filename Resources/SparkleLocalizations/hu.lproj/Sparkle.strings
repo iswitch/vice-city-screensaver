@@ -1,0 +1,11 @@
+"Unable to Check For Updates" = "A frissítések keresése sikertelen";
+"Quit %1$@, move it into your Applications folder, relaunch it from there and try again." = "Lépjen ki a(z) %1$@ alkalmazásból, helyezze át az Alkalmazások mappába, majd nyissa meg onnan, és próbálja újra.";
+"Update Installed" = "A frissítés telepítve";
+"Install on Quit" = "Telepítés kilépéskor";
+"Version History" = "Verzióelőzmények";
+"%@ %@ is now available—you have %@. Would you like to download it now?" = "Elérhető a(z) %@ %@. A jelenlegi verzió: %@. Letölti a frissítést?";
+"Checking for updates…" = "Frissítések keresése…";
+"Downloading update…" = "Frissítés letöltése…";
+"Extracting update…" = "Frissítés kibontása…";
+"Installing update…" = "Frissítés telepítése…";
+"You’re up to date!" = "A legfrissebb verziót használja.";

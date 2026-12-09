@@ -1,0 +1,12 @@
+"intro" = "すべてのディスプレイと操作スペースで、Vice Cityを壁紙とスクリーンセーバとして使用します。";
+"apply" = "壁紙とスクリーンセーバに設定";
+"settings" = "壁紙の設定を開く";
+"updates" = "アップデートを確認…";
+"cancel" = "キャンセル";
+"close" = "閉じる";
+"error.title" = "Vice Cityを設定できませんでした";
+"error.recovery" = "壁紙の設定で「Vice City Screensaver」を選び、スクリーンセーバの設定で「自動」を選択してください。";
+"error.store" = "このバージョンのmacOSでは壁紙の設定形式が異なります。";
+"error.changed" = "設定中に壁紙の設定が変更されました。「システム設定」を閉じて、もう一度お試しください。";
+"error.registration" = "macOSに壁紙の機能拡張を登録できませんでした。";
+"quit" = "Vice City Screensaverを終了";

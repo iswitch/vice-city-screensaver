@@ -1,0 +1,12 @@
+"intro" = "Gunakan Vice City sebagai wallpaper dan penghemat layar di semua layar dan ruang kerja.";
+"apply" = "Aktifkan wallpaper dan penghemat layar";
+"settings" = "Buka pengaturan wallpaper";
+"updates" = "Periksa pembaruan…";
+"cancel" = "Batalkan";
+"close" = "Tutup";
+"error.title" = "Vice City tidak dapat diaktifkan";
+"error.recovery" = "Pilih Vice City Screensaver di pengaturan wallpaper. Lalu buka pengaturan penghemat layar dan pilih Otomatis.";
+"error.store" = "Versi macOS ini menyimpan pengaturan wallpaper dalam format yang berbeda.";
+"error.changed" = "Pengaturan wallpaper berubah saat penyiapan. Tutup Pengaturan Sistem dan coba lagi.";
+"error.registration" = "macOS tidak dapat mendaftarkan ekstensi wallpaper.";
+"quit" = "Keluar dari Vice City Screensaver";

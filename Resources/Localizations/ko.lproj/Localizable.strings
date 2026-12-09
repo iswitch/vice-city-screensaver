@@ -1,0 +1,12 @@
+"intro" = "모든 디스플레이와 데스크탑 공간에서 Vice City를 배경화면 및 화면 보호기로 사용합니다.";
+"apply" = "배경화면 및 화면 보호기로 설정";
+"settings" = "배경화면 설정 열기";
+"updates" = "업데이트 확인…";
+"cancel" = "취소";
+"close" = "닫기";
+"error.title" = "Vice City를 설정할 수 없음";
+"error.recovery" = "배경화면 설정에서 Vice City Screensaver를 선택한 다음 화면 보호기 설정에서 ‘자동’을 선택하세요.";
+"error.store" = "이 버전의 macOS는 배경화면 설정을 다른 형식으로 저장합니다.";
+"error.changed" = "설정 중에 배경화면 설정이 변경되었습니다. 시스템 설정을 닫고 다시 시도하세요.";
+"error.registration" = "macOS에서 배경화면 확장 프로그램을 등록할 수 없습니다.";
+"quit" = "Vice City Screensaver 종료";

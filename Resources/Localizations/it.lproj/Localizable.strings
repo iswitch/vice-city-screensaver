@@ -1,0 +1,12 @@
+"intro" = "Usa Vice City come sfondo e salvaschermo su tutti gli schermi e in tutti gli spazi.";
+"apply" = "Attiva sfondo e salvaschermo";
+"settings" = "Apri le impostazioni dello sfondo";
+"updates" = "Cerca aggiornamenti…";
+"cancel" = "Annulla";
+"close" = "Chiudi";
+"error.title" = "Impossibile attivare Vice City";
+"error.recovery" = "Scegli Vice City Screensaver nelle impostazioni dello sfondo. Poi apri le impostazioni del salvaschermo e seleziona Automatico.";
+"error.store" = "Questa versione di macOS usa un formato diverso per le impostazioni dello sfondo.";
+"error.changed" = "Le impostazioni dello sfondo sono cambiate durante la configurazione. Chiudi Impostazioni di Sistema e riprova.";
+"error.registration" = "macOS non è riuscito a registrare l’estensione dello sfondo.";
+"quit" = "Esci da Vice City Screensaver";

@@ -1,0 +1,12 @@
+"intro" = "Använd Vice City som bakgrundsbild och skärmsläckare på alla bildskärmar och skrivbord.";
+"apply" = "Aktivera bakgrundsbild och skärmsläckare";
+"settings" = "Öppna bakgrundsinställningar";
+"updates" = "Sök efter uppdateringar…";
+"cancel" = "Avbryt";
+"close" = "Stäng";
+"error.title" = "Det gick inte att aktivera Vice City";
+"error.recovery" = "Välj Vice City Screensaver i bakgrundsinställningarna. Öppna sedan inställningarna för skärmsläckaren och välj Automatiskt.";
+"error.store" = "Den här versionen av macOS sparar bakgrundsinställningar i ett annat format.";
+"error.changed" = "Bakgrundsinställningarna ändrades under konfigureringen. Stäng Systeminställningar och försök igen.";
+"error.registration" = "macOS kunde inte registrera bakgrundstillägget.";
+"quit" = "Avsluta Vice City Screensaver";

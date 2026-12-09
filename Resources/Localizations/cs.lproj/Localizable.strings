@@ -1,0 +1,12 @@
+"intro" = "Používat Vice City jako tapetu a spořič obrazovky na všech monitorech a plochách.";
+"apply" = "Zapnout tapetu a spořič obrazovky";
+"settings" = "Otevřít nastavení tapety";
+"updates" = "Vyhledat aktualizace…";
+"cancel" = "Zrušit";
+"close" = "Zavřít";
+"error.title" = "Vice City se nepodařilo nastavit";
+"error.recovery" = "V nastavení tapety vyberte Vice City Screensaver. Pak otevřete nastavení spořiče obrazovky a vyberte Automaticky.";
+"error.store" = "Tato verze macOS ukládá nastavení tapety v jiném formátu.";
+"error.changed" = "Nastavení tapety se během konfigurace změnilo. Zavřete Nastavení systému a zkuste to znovu.";
+"error.registration" = "macOS nemohl zaregistrovat rozšíření tapety.";
+"quit" = "Ukončit Vice City Screensaver";

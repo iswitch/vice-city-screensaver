@@ -8,8 +8,6 @@
 	<string>Vice City Screensaver</string>
 	<key>CFBundleExecutable</key>
 	<string>CanopySetup</string>
-	<key>CFBundleIconFile</key>
-	<string>Canopy</string>
 	<key>CFBundleIdentifier</key>
 	<string>local.vicecity.canopy.native</string>
 	<key>CFBundleInfoDictionaryVersion</key>
@@ -19,13 +17,21 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.2</string>
+	<string>1.0.3</string>
 	<key>CFBundleSupportedPlatforms</key>
 	<array>
 		<string>MacOSX</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>29</string>
+	<string>30</string>
+	<key>SUFeedURL</key>
+	<string>https://github.com/iswitch/vice-city-screensaver/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>P2qo2owmHTjPB9vW8kH5+EFRVoPBiJ93yh7+m9wswEw=</string>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+	<key>SURequireSignedFeed</key>
+	<true/>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
 </dict>

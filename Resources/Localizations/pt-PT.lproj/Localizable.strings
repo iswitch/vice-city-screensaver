@@ -1,0 +1,12 @@
+"intro" = "Use Vice City como papel de parede e proteção de ecrã em todos os monitores e espaços.";
+"apply" = "Ativar papel de parede e proteção de ecrã";
+"settings" = "Abrir definições do papel de parede";
+"updates" = "Procurar atualizações…";
+"cancel" = "Cancelar";
+"close" = "Fechar";
+"error.title" = "Não foi possível ativar Vice City";
+"error.recovery" = "Selecione Vice City Screensaver nas definições do papel de parede. Depois, abra as definições da proteção de ecrã e selecione Automático.";
+"error.store" = "Esta versão do macOS usa outro formato para as definições do papel de parede.";
+"error.changed" = "As definições do papel de parede foram alteradas durante a configuração. Feche as Definições do Sistema e tente novamente.";
+"error.registration" = "O macOS não conseguiu registar a extensão do papel de parede.";
+"quit" = "Sair de Vice City Screensaver";

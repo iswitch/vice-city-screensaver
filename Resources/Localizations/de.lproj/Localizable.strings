@@ -1,0 +1,12 @@
+"intro" = "Vice City auf allen Displays und Spaces als Hintergrundbild und Bildschirmschoner verwenden.";
+"apply" = "Hintergrundbild und Bildschirmschoner aktivieren";
+"settings" = "Hintergrundeinstellungen öffnen";
+"updates" = "Nach Updates suchen …";
+"cancel" = "Abbrechen";
+"close" = "Schließen";
+"error.title" = "Vice City konnte nicht aktiviert werden";
+"error.recovery" = "Wähle Vice City Screensaver in den Hintergrundeinstellungen. Öffne dann die Bildschirmschoner-Einstellungen und wähle „Automatisch“.";
+"error.store" = "Diese macOS-Version speichert die Hintergrundeinstellungen in einem anderen Format.";
+"error.changed" = "Die Hintergrundeinstellungen wurden während der Einrichtung geändert. Schließe die Systemeinstellungen und versuche es erneut.";
+"error.registration" = "macOS konnte die Hintergrundbilderweiterung nicht registrieren.";
+"quit" = "Vice City Screensaver beenden";

@@ -1,0 +1,12 @@
+"intro" = "Gebruik Vice City als achtergrond en schermbeveiliging op alle beeldschermen en in alle spaces.";
+"apply" = "Gebruik als achtergrond en schermbeveiliging";
+"settings" = "Open achtergrondinstellingen";
+"updates" = "Zoek naar updates…";
+"cancel" = "Annuleer";
+"close" = "Sluit";
+"error.title" = "Vice City kan niet worden ingesteld";
+"error.recovery" = "Kies Vice City Screensaver in de achtergrondinstellingen. Open vervolgens de schermbeveiligingsinstellingen en kies Automatisch.";
+"error.store" = "Deze versie van macOS bewaart achtergrondinstellingen in een ander formaat.";
+"error.changed" = "De achtergrondinstellingen zijn tijdens het instellen gewijzigd. Sluit Systeeminstellingen en probeer het opnieuw.";
+"error.registration" = "macOS kon de achtergrondextensie niet registreren.";
+"quit" = "Stop Vice City Screensaver";

@@ -1,0 +1,12 @@
+"intro" = "A Vice City beállítása háttérképként és képernyővédőként minden kijelzőn és íróasztalon.";
+"apply" = "Háttérkép és képernyővédő bekapcsolása";
+"settings" = "Háttérkép-beállítások megnyitása";
+"updates" = "Frissítések keresése…";
+"cancel" = "Mégse";
+"close" = "Bezárás";
+"error.title" = "A Vice City beállítása sikertelen";
+"error.recovery" = "A háttérkép beállításainál válassza a Vice City Screensaver lehetőséget. Ezután a képernyővédő beállításainál válassza az Automatikus lehetőséget.";
+"error.store" = "Ez a macOS-verzió más formátumban tárolja a háttérkép beállításait.";
+"error.changed" = "A beállítás közben megváltoztak a háttérkép beállításai. Zárja be a Rendszerbeállításokat, és próbálja újra.";
+"error.registration" = "A macOS nem tudta regisztrálni a háttérkép-bővítményt.";
+"quit" = "Kilépés a Vice City Screensaverből";

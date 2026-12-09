@@ -1,0 +1,12 @@
+"intro" = "Utiliser Vice City comme fond d’écran et économiseur d’écran sur tous les écrans et dans tous les espaces.";
+"apply" = "Activer le fond et l’économiseur d’écran";
+"settings" = "Ouvrir les réglages du fond d’écran";
+"updates" = "Rechercher des mises à jour…";
+"cancel" = "Annuler";
+"close" = "Fermer";
+"error.title" = "Impossible d’activer Vice City";
+"error.recovery" = "Choisissez Vice City Screensaver dans les réglages du fond d’écran. Ouvrez ensuite les réglages de l’économiseur d’écran et choisissez Automatique.";
+"error.store" = "Cette version de macOS utilise un autre format pour les réglages du fond d’écran.";
+"error.changed" = "Les réglages du fond d’écran ont changé pendant la configuration. Fermez Réglages Système et réessayez.";
+"error.registration" = "macOS n’a pas pu enregistrer l’extension de fond d’écran.";
+"quit" = "Quitter Vice City Screensaver";
