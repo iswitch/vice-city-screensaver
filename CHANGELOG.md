@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4
+
+- Palm leaves have smoother edges on non-Retina displays, especially at the tips.
+- Fixed a freeze when switching displays. The screen saver now animates on the MacBook display when you unplug external monitors and resumes on those monitors when you reconnect them.
+
 ## 1.0.3
 
 - Check for updates directly from the setup window. You can also enable automatic checks while the app is open.

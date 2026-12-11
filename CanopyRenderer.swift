@@ -129,22 +129,28 @@ struct CanopyAttachments {
     private let color: MTLTexture?
     private let depth: MTLTexture
 
-    init(renderer: CanopyRenderer, width: Int, height: Int) throws {
+    fileprivate let skyPipeline: MTLRenderPipelineState
+    fileprivate let palmPipeline: MTLRenderPipelineState
+
+    init(renderer: CanopyRenderer, width: Int, height: Int, displayScale: CGFloat) throws {
+        let samples = displayScale <= 1 ? renderer.standardSamples : renderer.retinaSamples
+        guard let pipelines = renderer.pipelines[samples] else { throw CanopyError.graphics }
+        (skyPipeline, palmPipeline) = pipelines
         let descriptor = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: CanopyRenderer.depthFormat,
                                                                   width: width, height: height, mipmapped: false)
         descriptor.usage = .renderTarget
-        if renderer.sampleCount > 1 {
+        if samples > 1 {
             // Apple GPUs resolve the samples on-chip into the existing IOSurface.
             descriptor.textureType = .type2DMultisample
-            descriptor.storageMode = .memoryless
-            descriptor.sampleCount = renderer.sampleCount
+            descriptor.storageMode = renderer.device.supportsFamily(.apple2) ? .memoryless : .private
+            descriptor.sampleCount = samples
         } else {
             descriptor.storageMode = .private
         }
         guard let depth = renderer.device.makeTexture(descriptor: descriptor) else { throw CanopyError.graphics }
         self.depth = depth
 
-        if renderer.sampleCount > 1 {
+        if samples > 1 {
             descriptor.pixelFormat = CanopyRenderer.colorFormat
             guard let color = renderer.device.makeTexture(descriptor: descriptor) else { throw CanopyError.graphics }
             self.color = color
@@ -174,9 +180,9 @@ final class CanopyRenderer {
 
     let device: MTLDevice
     let queue: MTLCommandQueue
-    let sampleCount: Int
-    private let skyPipeline: MTLRenderPipelineState
-    private let palmPipeline: MTLRenderPipelineState
+    fileprivate let standardSamples: Int
+    fileprivate let retinaSamples: Int
+    fileprivate let pipelines: [Int: (MTLRenderPipelineState, MTLRenderPipelineState)]
     private let depthState: MTLDepthStencilState
     private let meshes: [(buffer: MTLBuffer, count: Int)]
 
@@ -184,27 +190,36 @@ final class CanopyRenderer {
         self.device = device
         guard let queue = device.makeCommandQueue() else { throw CanopyError.graphics }
         self.queue = queue
-        sampleCount = device.supportsFamily(.apple2) && device.supportsTextureSampleCount(2) ? 2 : 1
         let shader = try String(contentsOf: resources.appendingPathComponent("Canopy.metal"), encoding: .utf8)
         let library = try device.makeLibrary(source: shader, options: nil)
-        let pipeline = MTLRenderPipelineDescriptor()
-        pipeline.colorAttachments[0].pixelFormat = Self.colorFormat
-        pipeline.depthAttachmentPixelFormat = Self.depthFormat
-        pipeline.rasterSampleCount = sampleCount
-        pipeline.vertexFunction = library.makeFunction(name: "skyVertex")
-        pipeline.fragmentFunction = library.makeFunction(name: "skyFragment")
-        skyPipeline = try device.makeRenderPipelineState(descriptor: pipeline)
 
-        pipeline.vertexFunction = library.makeFunction(name: "palmVertex")
-        pipeline.fragmentFunction = library.makeFunction(name: "palmFragment")
-        let attachment = pipeline.colorAttachments[0]!
-        attachment.isBlendingEnabled = true
-        attachment.sourceRGBBlendFactor = .sourceAlpha
-        attachment.destinationRGBBlendFactor = .oneMinusSourceAlpha
-        // Distant fronds fade into the already opaque sky. Keep the composed frame opaque for Core Animation.
-        attachment.sourceAlphaBlendFactor = .zero
-        attachment.destinationAlphaBlendFactor = .one
-        palmPipeline = try device.makeRenderPipelineState(descriptor: pipeline)
+        // A 1× leaflet tip can cover just a fraction of a pixel. Retina needs fewer samples.
+        let tiled = device.supportsFamily(.apple2)
+        standardSamples = (tiled ? [8, 4, 2] : [4, 2]).first(where: device.supportsTextureSampleCount) ?? 1
+        retinaSamples = tiled && device.supportsTextureSampleCount(2) ? 2 : 1
+        var states: [Int: (MTLRenderPipelineState, MTLRenderPipelineState)] = [:]
+        for samples in Set([standardSamples, retinaSamples]) {
+            let pipeline = MTLRenderPipelineDescriptor()
+            pipeline.colorAttachments[0].pixelFormat = Self.colorFormat
+            pipeline.depthAttachmentPixelFormat = Self.depthFormat
+            pipeline.rasterSampleCount = samples
+            pipeline.vertexFunction = library.makeFunction(name: "skyVertex")
+            pipeline.fragmentFunction = library.makeFunction(name: "skyFragment")
+            let sky = try device.makeRenderPipelineState(descriptor: pipeline)
+
+            pipeline.vertexFunction = library.makeFunction(name: "palmVertex")
+            pipeline.fragmentFunction = library.makeFunction(name: "palmFragment")
+            let attachment = pipeline.colorAttachments[0]!
+            attachment.isBlendingEnabled = true
+            attachment.sourceRGBBlendFactor = .sourceAlpha
+            attachment.destinationRGBBlendFactor = .oneMinusSourceAlpha
+            // Distant fronds fade into the already opaque sky. Keep the composed frame opaque for Core Animation.
+            attachment.sourceAlphaBlendFactor = .zero
+            attachment.destinationAlphaBlendFactor = .one
+            let palms = try device.makeRenderPipelineState(descriptor: pipeline)
+            states[samples] = (sky, palms)
+        }
+        pipelines = states
 
         let depth = MTLDepthStencilDescriptor()
         depth.isDepthWriteEnabled = true
@@ -222,18 +237,18 @@ final class CanopyRenderer {
     }
 
     func snapshot(time: Double, dark: Bool, skyMode: CanopySkyMode = .system,
-                  skyHour: Double? = nil, width: Int, height: Int) throws -> CGImage {
+                  skyHour: Double? = nil, width: Int, height: Int, displayScale: CGFloat = 1) throws -> CGImage {
         // The wallpaper replays the presented scene time offscreen. The live path never reads pixels back.
         let color = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: Self.colorFormat,
                                                              width: width, height: height, mipmapped: false)
         color.storageMode = .shared
         color.usage = .renderTarget
-        let attachments = try CanopyAttachments(renderer: self, width: width, height: height)
+        let attachments = try CanopyAttachments(renderer: self, width: width, height: height, displayScale: displayScale)
         guard let texture = device.makeTexture(descriptor: color),
               let command = queue.makeCommandBuffer() else { throw CanopyError.graphics }
         let pass = attachments.renderPass(for: texture)
         guard let encoder = command.makeRenderCommandEncoder(descriptor: pass) else { throw CanopyError.graphics }
-        encode(encoder, time: time, dark: dark, skyMode: skyMode, skyHour: skyHour, width: width, height: height)
+        encode(encoder, attachments: attachments, time: time, dark: dark, skyMode: skyMode, skyHour: skyHour, width: width, height: height)
         encoder.endEncoding()
         command.commit()
         command.waitUntilCompleted()
@@ -275,7 +290,7 @@ final class CanopyRenderer {
         return CanopySkyBlend(current.plate, next.plate, amount: progress * progress * (3 - 2 * progress))
     }
 
-    func encode(_ encoder: MTLRenderCommandEncoder, time: Double, dark: Bool, skyMode: CanopySkyMode = .system,
+    func encode(_ encoder: MTLRenderCommandEncoder, attachments: CanopyAttachments, time: Double, dark: Bool, skyMode: CanopySkyMode = .system,
                 skyHour: Double? = nil, width: Int, height: Int) {
         let distance: Float = 122
         let elapsed = time.truncatingRemainder(dividingBy: Self.loopDuration)
@@ -326,11 +341,11 @@ final class CanopyRenderer {
             }
         }
 
-        encoder.setRenderPipelineState(skyPipeline)
+        encoder.setRenderPipelineState(attachments.skyPipeline)
         encoder.setFragmentBytes(&scene, length: MemoryLayout<Scene>.stride, index: 0)
         encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
 
-        encoder.setRenderPipelineState(palmPipeline)
+        encoder.setRenderPipelineState(attachments.palmPipeline)
         encoder.setDepthStencilState(depthState)
         encoder.setCullMode(.none)
         encoder.setVertexBytes(&scene, length: MemoryLayout<Scene>.stride, index: 2)

@@ -155,7 +155,12 @@ final class CanopyHost: NSObject, WallpaperExtensionXPCProtocol {
         }
     }
 
-    func invalidate(withId id: Any?, reply: @escaping (Error?) -> Void) { reply(nil) }
+    func invalidate(withId id: Any?, reply: @escaping (Error?) -> Void) {
+        DispatchQueue.main.async {
+            CanopyDesktop.shared.invalidate(id: id)
+            reply(nil)
+        }
+    }
 
     func snapshot(withId id: Any?, reply: @escaping (Any?, Error?) -> Void) {
         DispatchQueue.main.async {
@@ -208,7 +213,21 @@ private final class CanopyDesktop {
         observers.append(center.addObserver(forName: Notification.Name("AppleInterfaceThemeChangedNotification"), object: nil, queue: .main) { [weak self] _ in
             self?.readAppearance()
         })
+        // WindowServer can switch the active screens before WallpaperAgent sends new requests.
+        CGDisplayRegisterReconfigurationCallback({ display, flags, _ in
+            guard !flags.contains(.beginConfigurationFlag) else { return }
+            DispatchQueue.main.async {
+                CanopyDesktop.shared.outputs[display]?.refreshDisplay()
+            }
+        }, nil)
         readAppearance()
+    }
+
+    func invalidate(id: Any?) {
+        guard let id, let uuid = property("id", in: id) as? UUID,
+              let key = ids.removeValue(forKey: uuid), !ids.values.contains(key) else { return }
+        // Desktop and lock screen may overlap on one output during a transition.
+        outputs.removeValue(forKey: key)?.freeze()
     }
 
     func display(for id: Any?) -> UInt32? {
@@ -221,7 +240,6 @@ private final class CanopyDesktop {
         let display = property("directDisplayID", in: destination) as? UInt32 ?? CGMainDisplayID()
         let preview = property("isPreview", in: request) as? Bool ?? false
         let key = preview ? display | 0x80000000 : display
-        if let uuid = property("id", in: id) as? UUID { ids[uuid] = key }
         let screen = screen(for: display)
         let size = property("size", in: destination) as? CGSize ?? screen?.frame.size ?? CGSize(width: 1280, height: 720)
         let scale = property("scaleFactor", in: destination) as? CGFloat ?? screen?.backingScaleFactor ?? 1
@@ -249,6 +267,7 @@ private final class CanopyDesktop {
         guard let reply = scalarReply("WallpaperRemoteContextXPC", field: "box", value: output.context.contextId) else {
             throw CanopyError.resource("Remote context reply")
         }
+        if let uuid = property("id", in: id) as? UUID { ids[uuid] = key }
         log.notice("Acquired display=\(display) preview=\(preview) mode=\(mode, privacy: .public) skyMode=\(sky.rawValue, privacy: .public) context=\(output.context.contextId)")
         return reply
     }
@@ -320,7 +339,9 @@ private final class CanopyOutput: NSObject {
     private let attachments: CanopyAttachments
     private let display: UInt32
     private let phaseKey: String?
-    private var clock: CADisplayLink?
+    private var clock: CVDisplayLink?
+    private var ticks: DispatchSourceUserDataAdd?
+    private var wantsAnimation = false
     private var frameWatchdog: Timer?
     private var slowdownTimer: Timer?
     private var idleSkyTimer: Timer?
@@ -368,7 +389,7 @@ private final class CanopyOutput: NSObject {
         let width = min(5120, max(2, Int((size.width * scale).rounded())))
         let height = max(2, Int((CGFloat(width) * size.height / max(size.width, 1)).rounded()))
         guard height <= 5120 else { throw CanopyError.graphics }
-        attachments = try CanopyAttachments(renderer: renderer, width: width, height: height)
+        attachments = try CanopyAttachments(renderer: renderer, width: width, height: height, displayScale: scale)
         // Two GPU frames can be queued while Core Animation keeps the current and previous surfaces.
         buffers = try (0..<4).map { _ in
             try Buffer(device: renderer.device, width: width, height: height)
@@ -385,12 +406,18 @@ private final class CanopyOutput: NSObject {
     }
 
     deinit {
+        stopDisplayLink()
         frameWatchdog?.invalidate()
         slowdownTimer?.invalidate()
         idleSkyTimer?.invalidate()
     }
 
     func setRunning(_ state: Bool) {
+        wantsAnimation = state
+        guard CGDisplayIsActive(display) > 0 else {
+            freeze()
+            return
+        }
         let goal = state ? 1.0 : 0.0
         guard targetSpeed != goal else { return }
         frameWatchdog?.invalidate()
@@ -405,12 +432,14 @@ private final class CanopyOutput: NSObject {
             log.notice("Slowing display=\(self.display) context=\(self.context.contextId) scene=\(self.presentedPhase)")
         }
         if state {
-            if clock == nil, let screen = screen(for: display) { startDisplayLink(on: screen) }
+            if clock == nil { startDisplayLink() }
             let timer = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
                 guard let self, self.targetSpeed > 0 else { return }
+                // Quartz can return -1 for a removed display. Only a positive value is active.
+                guard CGDisplayIsActive(self.display) > 0 else { self.refreshDisplay(); return }
                 let now = CACurrentMediaTime()
                 guard now - max(self.presentedAt, self.speedStart) >= 1,
-                      CGDisplayIsAsleep(self.display) == 0, let screen = screen(for: self.display) else { return }
+                      CGDisplayIsAsleep(self.display) == 0 else { return }
 
                 // A sleep cycle can stall the display link or leave IOSurfaces retained by the compositor.
                 // Resume from the last visible frame with a fresh link and a reusable surface.
@@ -420,7 +449,7 @@ private final class CanopyOutput: NSObject {
                 self.startSpeed = self.speed
                 self.speedStart = now
                 self.previousTime = now
-                self.startDisplayLink(on: screen)
+                self.startDisplayLink()
                 log.notice("Restarted stalled animation display=\(self.display) context=\(self.context.contextId)")
                 if self.rendering.count < 2 {
                     do { try self.render(wait: false, replaceRetainedSurface: true) }
@@ -430,6 +459,7 @@ private final class CanopyOutput: NSObject {
             frameWatchdog = timer
             RunLoop.main.add(timer, forMode: .common)
         }
+        if !state, clock == nil { freeze() }
         if !state, clock != nil {
             // After sleep the display link can stop delivering frames before the slowdown completes.
             // Give the final GPU frame time to present, then restore idle updates if it never arrives.
@@ -446,17 +476,54 @@ private final class CanopyOutput: NSObject {
         updateIdleSkyTimer()
     }
 
-    private func startDisplayLink(on screen: NSScreen) {
-        clock?.invalidate()
+    func refreshDisplay() {
+        // Keep the host's intent if the same context survives unplugging or clamshell mode.
+        if CGDisplayIsActive(display) <= 0 {
+            freeze()
+            idleSkyTimer?.invalidate()
+            idleSkyTimer = nil
+        } else {
+            setRunning(wantsAnimation)
+            updateIdleSkyTimer()
+        }
+    }
+
+    private func startDisplayLink() {
+        stopDisplayLink()
         sampleStart = 0
         sampleFrames = 0
         sampleLongestInterval = 0
         presentedAt = 0
-        let link = screen.displayLink(target: self, selector: #selector(tick(_:)))
-        let rate = Float(max(screen.maximumFramesPerSecond, 60))
-        link.preferredFrameRateRange = CAFrameRateRange(minimum: rate / 2, maximum: rate, preferred: rate)
+        // NSScreen.screens may still list the old dock in a long-lived wallpaper extension.
+        // Bind to the host's actual display ID and coalesce refreshes while the main queue is busy.
+        var link: CVDisplayLink?
+        guard CVDisplayLinkCreateWithCGDisplay(display, &link) == kCVReturnSuccess, let link else {
+            log.error("Could not create display link for display=\(self.display)")
+            return
+        }
+        let source = DispatchSource.makeUserDataAddSource(queue: .main)
+        source.setEventHandler { [weak self, weak link] in
+            guard let self, let link, self.clock === link else { return }
+            self.tick()
+        }
+        source.activate()
+        guard CVDisplayLinkSetOutputHandler(link, { _, _, _, _, _ in
+            source.add(data: 1)
+            return kCVReturnSuccess
+        }) == kCVReturnSuccess, CVDisplayLinkStart(link) == kCVReturnSuccess else {
+            source.cancel()
+            log.error("Could not start display link for display=\(self.display)")
+            return
+        }
         clock = link
-        link.add(to: .main, forMode: .common)
+        ticks = source
+    }
+
+    private func stopDisplayLink() {
+        if let clock { CVDisplayLinkStop(clock) }
+        clock = nil
+        ticks?.cancel()
+        ticks = nil
     }
 
     func freeze() {
@@ -467,8 +534,7 @@ private final class CanopyOutput: NSObject {
         frameWatchdog = nil
         slowdownTimer?.invalidate()
         slowdownTimer = nil
-        clock?.invalidate()
-        clock = nil
+        stopDisplayLink()
         speed = 0
         targetSpeed = 0
         phase = presentedPhase
@@ -498,7 +564,7 @@ private final class CanopyOutput: NSObject {
     private func updateIdleSkyTimer() {
         idleSkyTimer?.invalidate()
         idleSkyTimer = nil
-        guard skyMode == .clock, clock == nil, targetSpeed == 0 else { return }
+        guard skyMode == .clock, clock == nil, targetSpeed == 0, CGDisplayIsActive(display) > 0 else { return }
         // The desktop holds the exact camera phase. Refresh only clock-driven lighting when it changes.
         let timer = Timer(timeInterval: 30, repeats: true) { [weak self] _ in
             self?.refreshClockSky(at: CanopySkyMode.localHour)
@@ -509,7 +575,7 @@ private final class CanopyOutput: NSObject {
     }
 
     private func refreshClockSky(at hour: Double) {
-        guard skyMode == .clock, clock == nil, targetSpeed == 0 else { return }
+        guard skyMode == .clock, clock == nil, targetSpeed == 0, CGDisplayIsActive(display) > 0 else { return }
         clockSkyHour = hour
         if let presentedSkyHour, !CanopyRenderer.clockSkyChanged(since: presentedSkyHour, at: hour) {
             self.presentedSkyHour = hour
@@ -518,9 +584,9 @@ private final class CanopyOutput: NSObject {
         try? render(wait: true)
     }
 
-    @objc private func tick(_ link: CADisplayLink) {
-        guard link === clock, rendering.count < 2 else { return }
-        let now = link.targetTimestamp
+    private func tick() {
+        guard rendering.count < 2 else { return }
+        let now = CACurrentMediaTime()
         let elapsed = max(0, now - speedStart)
         let duration = targetSpeed == 0 ? Self.slowdownDuration : 1.2
         let fraction = min(1, elapsed / duration)
@@ -566,7 +632,7 @@ private final class CanopyOutput: NSObject {
         else { throw CanopyError.graphics }
         let framePhase = phase
         let frameSkyHour = clockSkyHour
-        renderer.encode(encoder, time: framePhase, dark: dark, skyMode: skyMode, skyHour: frameSkyHour,
+        renderer.encode(encoder, attachments: attachments, time: framePhase, dark: dark, skyMode: skyMode, skyHour: frameSkyHour,
                         width: next.texture.width, height: next.texture.height)
         encoder.endEncoding()
         submittedFrame += 1
