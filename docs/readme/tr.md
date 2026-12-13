@@ -4,7 +4,7 @@
 
 **GTA 6**’nın palmiyeli caddelerinden ve gün batımı renklerinden ilham alan, Mac için bir ekran koruyucu ve dinamik duvar kâğıdı.
 
-![Kamera gün batımında palmiyelerin arasından yavaşça geçiyor](../preview.webp)
+[![Kamera gün batımında palmiyelerin arasından yavaşça geçiyor](../preview.webp)](../../wallpapers/sunset.png?raw=true)
 
 **[Mac için indir](https://github.com/iswitch/vice-city-screensaver/releases/latest/download/Vice-City-Screensaver.dmg)** · [9 saniyelik videoyu izle](../preview.mp4?raw=true) · [Sürüm notları](https://github.com/iswitch/vice-city-screensaver/releases/latest)
 
@@ -21,11 +21,13 @@ Duvar kâğıdı ve ekran koruyucu tüm ekranlara ve masaüstü alanlarına uygu
 
 **Sistem Ayarları → Duvar Kâğıdı → Vice City Screensaver → Gökyüzü Modu** yolunu izleyin. **Yerel Saati İzle** seçeneğiyle siz çalışırken bile gökyüzü şafaktan geceye değişir. **macOS Görünümünü İzle** seçeneği açık ve koyu görünüme uyum sağlar. Dilerseniz aşağıdaki altı gökyüzünden birini gün boyu kullanabilirsiniz.
 
+Duvar kâğıdını 5K çözünürlükte (5120 × 2880) açmak için bir görsele tıklayın.
+
 | Şafak | Gündüz | Altın saat |
 | :---: | :---: | :---: |
-| ![Lavanta tonlarında şafak](../screenshots/dawn.jpg) | ![Turkuaz gündüz göğü](../screenshots/day.jpg) | ![Mercan tonlarında sıcak ışık](../screenshots/golden-hour.jpg) |
+| [![Lavanta tonlarında şafak](../screenshots/dawn.jpg)](../../wallpapers/dawn.png?raw=true) | [![Turkuaz gündüz göğü](../screenshots/day.jpg)](../../wallpapers/day.png?raw=true) | [![Mercan tonlarında sıcak ışık](../screenshots/golden-hour.jpg)](../../wallpapers/golden-hour.png?raw=true) |
 | **Gün batımı** | **Mavi saat** | **Gece** |
-| ![Pembe ve turuncu gün batımı](../screenshots/sunset.jpg) | ![Koyu mavi alacakaranlık](../screenshots/blue-hour.jpg) | ![Yıldızların altında palmiyeler](../screenshots/night.jpg) |
+| [![Pembe ve turuncu gün batımı](../screenshots/sunset.jpg)](../../wallpapers/sunset.png?raw=true) | [![Koyu mavi alacakaranlık](../screenshots/blue-hour.jpg)](../../wallpapers/blue-hour.png?raw=true) | [![Yıldızların altında palmiyeler](../screenshots/night.jpg)](../../wallpapers/night.png?raw=true) |
 
 ## Güncellemeler
 

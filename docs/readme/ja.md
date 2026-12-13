@@ -4,7 +4,7 @@
 
 **GTA 6** のヤシ並木と夕焼けの色に着想を得た、Mac 用のスクリーンセーバとダイナミック壁紙です。
 
-![夕暮れのヤシ並木をゆっくりと進むカメラ](../preview.webp)
+[![夕暮れのヤシ並木をゆっくりと進むカメラ](../preview.webp)](../../wallpapers/sunset.png?raw=true)
 
 **[Mac 版をダウンロード](https://github.com/iswitch/vice-city-screensaver/releases/latest/download/Vice-City-Screensaver.dmg)** · [9 秒の動画を見る](../preview.mp4?raw=true) · [リリースノート](https://github.com/iswitch/vice-city-screensaver/releases/latest)
 
@@ -21,11 +21,13 @@
 
 「システム設定」→「壁紙」→「Vice City Screensaver」→「空」を開きます。**「現地時刻に合わせる」**を選ぶと、作業中も時刻に合わせて夜明けから夜へと空が移り変わります。**「macOSの外観に合わせる」**ではライトモードとダークモードに連動します。次の 6 種類から好きな空を選んで、一日中表示することもできます。
 
+画像をクリックすると、5K（5120 × 2880）の壁紙が開きます。
+
 | 夜明け | 日中 | ゴールデンアワー |
 | :---: | :---: | :---: |
-| ![薄紫色の夜明け](../screenshots/dawn.jpg) | ![ターコイズ色の昼空](../screenshots/day.jpg) | ![珊瑚色の柔らかな光](../screenshots/golden-hour.jpg) |
+| [![薄紫色の夜明け](../screenshots/dawn.jpg)](../../wallpapers/dawn.png?raw=true) | [![ターコイズ色の昼空](../screenshots/day.jpg)](../../wallpapers/day.png?raw=true) | [![珊瑚色の柔らかな光](../screenshots/golden-hour.jpg)](../../wallpapers/golden-hour.png?raw=true) |
 | **夕焼け** | **ブルーアワー** | **夜** |
-| ![ピンクとオレンジの夕焼け](../screenshots/sunset.jpg) | ![深い青の薄暮](../screenshots/blue-hour.jpg) | ![星空の下のヤシ並木](../screenshots/night.jpg) |
+| [![ピンクとオレンジの夕焼け](../screenshots/sunset.jpg)](../../wallpapers/sunset.png?raw=true) | [![深い青の薄暮](../screenshots/blue-hour.jpg)](../../wallpapers/blue-hour.png?raw=true) | [![星空の下のヤシ並木](../screenshots/night.jpg)](../../wallpapers/night.png?raw=true) |
 
 ## アップデート
 

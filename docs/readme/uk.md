@@ -4,7 +4,7 @@
 
 Заставка й динамічні шпалери для Mac, натхненні пальмовими алеями та барвами заходу сонця у **GTA 6**.
 
-![Камера повільно рухається між пальмами на заході сонця](../preview.webp)
+[![Камера повільно рухається між пальмами на заході сонця](../preview.webp)](../../wallpapers/sunset.png?raw=true)
 
 **[Завантажити для Mac](https://github.com/iswitch/vice-city-screensaver/releases/latest/download/Vice-City-Screensaver.dmg)** · [Переглянути відео (9 секунд)](../preview.mp4?raw=true) · [Що нового](https://github.com/iswitch/vice-city-screensaver/releases/latest)
 
@@ -21,11 +21,13 @@
 
 Відкрийте **Системні параметри → Шпалери → Vice City Screensaver → Небо**. Виберіть **«За місцевим часом»**, щоб небо змінювалося від світанку до ночі, навіть коли ви працюєте. Режим **«За темою macOS»** підлаштовує небо під світле або темне оформлення. Також можна вибрати один із шести варіантів на весь день.
 
+Натисніть на зображення, щоб відкрити шпалери в роздільній здатності 5K (5120 × 2880).
+
 | Світанок | День | Золота година |
 | :---: | :---: | :---: |
-| ![Бузковий світанок](../screenshots/dawn.jpg) | ![Бірюзове денне небо](../screenshots/day.jpg) | ![Тепле коралове світло](../screenshots/golden-hour.jpg) |
+| [![Бузковий світанок](../screenshots/dawn.jpg)](../../wallpapers/dawn.png?raw=true) | [![Бірюзове денне небо](../screenshots/day.jpg)](../../wallpapers/day.png?raw=true) | [![Тепле коралове світло](../screenshots/golden-hour.jpg)](../../wallpapers/golden-hour.png?raw=true) |
 | **Захід сонця** | **Синя година** | **Ніч** |
-| ![Рожево-помаранчевий захід сонця](../screenshots/sunset.jpg) | ![Темно-сині сутінки](../screenshots/blue-hour.jpg) | ![Пальми під зоряним небом](../screenshots/night.jpg) |
+| [![Рожево-помаранчевий захід сонця](../screenshots/sunset.jpg)](../../wallpapers/sunset.png?raw=true) | [![Темно-сині сутінки](../screenshots/blue-hour.jpg)](../../wallpapers/blue-hour.png?raw=true) | [![Пальми під зоряним небом](../screenshots/night.jpg)](../../wallpapers/night.png?raw=true) |
 
 ## Оновлення
 

@@ -4,7 +4,7 @@
 
 Заставка и динамические обои для Mac, вдохновлённые пальмовыми аллеями и красками закатов **GTA 6**.
 
-![Камера медленно скользит между пальмами на закате](../preview.webp)
+[![Камера медленно скользит между пальмами на закате](../preview.webp)](../../wallpapers/sunset.png?raw=true)
 
 **[Скачать для Mac](https://github.com/iswitch/vice-city-screensaver/releases/latest/download/Vice-City-Screensaver.dmg)** · [Посмотреть видео (9 секунд)](../preview.mp4?raw=true) · [Что нового](https://github.com/iswitch/vice-city-screensaver/releases/latest)
 
@@ -21,11 +21,13 @@
 
 Откройте **Системные настройки → Обои → Vice City Screensaver → Небо**. Выберите **«По местному времени»**, чтобы небо менялось от рассвета до ночи даже во время работы. Режим **«По теме macOS»** подстраивает небо под светлое или тёмное оформление. Можно также выбрать один из шести вариантов на весь день.
 
+Нажмите на картинку, чтобы открыть обои в 5K (5120 × 2880).
+
 | Рассвет | День | Золотой час |
 | :---: | :---: | :---: |
-| ![Сиреневый рассвет](../screenshots/dawn.jpg) | ![Бирюзовое дневное небо](../screenshots/day.jpg) | ![Тёплый коралловый свет](../screenshots/golden-hour.jpg) |
+| [![Сиреневый рассвет](../screenshots/dawn.jpg)](../../wallpapers/dawn.png?raw=true) | [![Бирюзовое дневное небо](../screenshots/day.jpg)](../../wallpapers/day.png?raw=true) | [![Тёплый коралловый свет](../screenshots/golden-hour.jpg)](../../wallpapers/golden-hour.png?raw=true) |
 | **Закат** | **Синий час** | **Ночь** |
-| ![Розово-оранжевый закат](../screenshots/sunset.jpg) | ![Глубокие синие сумерки](../screenshots/blue-hour.jpg) | ![Пальмы под звёздным небом](../screenshots/night.jpg) |
+| [![Розово-оранжевый закат](../screenshots/sunset.jpg)](../../wallpapers/sunset.png?raw=true) | [![Глубокие синие сумерки](../screenshots/blue-hour.jpg)](../../wallpapers/blue-hour.png?raw=true) | [![Пальмы под звёздным небом](../screenshots/night.jpg)](../../wallpapers/night.png?raw=true) |
 
 ## Обновления
 

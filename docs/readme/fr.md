@@ -4,7 +4,7 @@
 
 Un économiseur d’écran et un fond d’écran dynamique pour Mac, inspirés des avenues bordées de palmiers et des couchers de soleil de **GTA 6**.
 
-![La caméra glisse entre les palmiers au soleil couchant](../preview.webp)
+[![La caméra glisse entre les palmiers au soleil couchant](../preview.webp)](../../wallpapers/sunset.png?raw=true)
 
 **[Télécharger pour Mac](https://github.com/iswitch/vice-city-screensaver/releases/latest/download/Vice-City-Screensaver.dmg)** · [Voir la vidéo (9 secondes)](../preview.mp4?raw=true) · [Notes de version](https://github.com/iswitch/vice-city-screensaver/releases/latest)
 
@@ -21,11 +21,13 @@ Le fond d’écran et l’économiseur s’appliquent à tous vos écrans et esp
 
 Ouvrez **Réglages Système → Fond d’écran → Vice City Screensaver → Ciel**. Avec **« Selon l’heure locale »**, le ciel change de l’aube à la nuit, même pendant que vous travaillez. Avec **« Selon l’apparence de macOS »**, il suit l’apparence claire ou sombre du Mac. Vous pouvez aussi garder l’un de ces six ciels toute la journée.
 
+Cliquez sur une image pour ouvrir le fond d’écran en 5K (5120 × 2880).
+
 | Aube | Plein jour | Heure dorée |
 | :---: | :---: | :---: |
-| ![Aube aux tons lavande](../screenshots/dawn.jpg) | ![Ciel turquoise en journée](../screenshots/day.jpg) | ![Lumière corail de fin de journée](../screenshots/golden-hour.jpg) |
+| [![Aube aux tons lavande](../screenshots/dawn.jpg)](../../wallpapers/dawn.png?raw=true) | [![Ciel turquoise en journée](../screenshots/day.jpg)](../../wallpapers/day.png?raw=true) | [![Lumière corail de fin de journée](../screenshots/golden-hour.jpg)](../../wallpapers/golden-hour.png?raw=true) |
 | **Coucher du soleil** | **Heure bleue** | **Nuit** |
-| ![Coucher de soleil rose et orangé](../screenshots/sunset.jpg) | ![Crépuscule bleu profond](../screenshots/blue-hour.jpg) | ![Palmiers sous un ciel étoilé](../screenshots/night.jpg) |
+| [![Coucher de soleil rose et orangé](../screenshots/sunset.jpg)](../../wallpapers/sunset.png?raw=true) | [![Crépuscule bleu profond](../screenshots/blue-hour.jpg)](../../wallpapers/blue-hour.png?raw=true) | [![Palmiers sous un ciel étoilé](../screenshots/night.jpg)](../../wallpapers/night.png?raw=true) |
 
 ## Mises à jour
 

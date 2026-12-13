@@ -4,7 +4,7 @@
 
 Wygaszacz ekranu i dynamiczna tapeta na Maca inspirowane palmowymi alejami i kolorami zachodu słońca w **GTA 6**.
 
-![Kamera powoli przesuwa się między palmami o zachodzie słońca](../preview.webp)
+[![Kamera powoli przesuwa się między palmami o zachodzie słońca](../preview.webp)](../../wallpapers/sunset.png?raw=true)
 
 **[Pobierz na Maca](https://github.com/iswitch/vice-city-screensaver/releases/latest/download/Vice-City-Screensaver.dmg)** · [Obejrzyj 9-sekundowy film](../preview.mp4?raw=true) · [Co nowego](https://github.com/iswitch/vice-city-screensaver/releases/latest)
 
@@ -21,11 +21,13 @@ Tapeta i wygaszacz pojawią się na wszystkich monitorach i biurkach. Gdy włąc
 
 Otwórz **Ustawienia systemowe → Tapeta → Vice City Screensaver → Tryb nieba**. Wybierz **Według czasu lokalnego**, aby niebo zmieniało się od świtu do nocy, także podczas pracy. Opcja **Zgodnie z wyglądem macOS** dopasowuje niebo do jasnego lub ciemnego wyglądu systemu. Możesz też wybrać jeden z sześciu widoków na cały dzień.
 
+Kliknij zdjęcie, aby otworzyć tapetę w rozdzielczości 5K (5120 × 2880).
+
 | Świt | Dzień | Złota godzina |
 | :---: | :---: | :---: |
-| ![Lawendowe niebo o świcie](../screenshots/dawn.jpg) | ![Turkusowe niebo w dzień](../screenshots/day.jpg) | ![Ciepłe koralowe światło](../screenshots/golden-hour.jpg) |
+| [![Lawendowe niebo o świcie](../screenshots/dawn.jpg)](../../wallpapers/dawn.png?raw=true) | [![Turkusowe niebo w dzień](../screenshots/day.jpg)](../../wallpapers/day.png?raw=true) | [![Ciepłe koralowe światło](../screenshots/golden-hour.jpg)](../../wallpapers/golden-hour.png?raw=true) |
 | **Zachód słońca** | **Niebieska godzina** | **Noc** |
-| ![Różowo-pomarańczowy zachód słońca](../screenshots/sunset.jpg) | ![Głęboki błękit o zmierzchu](../screenshots/blue-hour.jpg) | ![Palmy pod rozgwieżdżonym niebem](../screenshots/night.jpg) |
+| [![Różowo-pomarańczowy zachód słońca](../screenshots/sunset.jpg)](../../wallpapers/sunset.png?raw=true) | [![Głęboki błękit o zmierzchu](../screenshots/blue-hour.jpg)](../../wallpapers/blue-hour.png?raw=true) | [![Palmy pod rozgwieżdżonym niebem](../screenshots/night.jpg)](../../wallpapers/night.png?raw=true) |
 
 ## Uaktualnienia
 

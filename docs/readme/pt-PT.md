@@ -4,7 +4,7 @@
 
 Uma proteção de ecrã e um papel de parede dinâmico para Mac, inspirados nas avenidas ladeadas de palmeiras e nas cores do pôr do sol de **GTA 6**.
 
-![A câmara avança por entre as palmeiras ao pôr do sol](../preview.webp)
+[![A câmara avança por entre as palmeiras ao pôr do sol](../preview.webp)](../../wallpapers/sunset.png?raw=true)
 
 **[Descarregar para Mac](https://github.com/iswitch/vice-city-screensaver/releases/latest/download/Vice-City-Screensaver.dmg)** · [Ver o vídeo de 9 segundos](../preview.mp4?raw=true) · [Notas da versão](https://github.com/iswitch/vice-city-screensaver/releases/latest)
 
@@ -21,11 +21,13 @@ O papel de parede e a proteção de ecrã são aplicados a todos os monitores e 
 
 Abra **Definições do Sistema → Papel de parede → Vice City Screensaver → Modo do céu**. Com **Seguir a hora local**, o céu muda da alvorada até à noite, mesmo enquanto trabalha. Selecione **Seguir o aspeto do macOS** para acompanhar o modo claro ou escuro, ou escolha um dos seis céus para todo o dia.
 
+Clique numa imagem para abrir o fundo de ecrã em 5K (5120 × 2880).
+
 | Alvorada | Dia | Hora dourada |
 | :---: | :---: | :---: |
-| ![Alvorada em tons de lavanda](../screenshots/dawn.jpg) | ![Céu azul-turquesa durante o dia](../screenshots/day.jpg) | ![Luz em tons de coral](../screenshots/golden-hour.jpg) |
+| [![Alvorada em tons de lavanda](../screenshots/dawn.jpg)](../../wallpapers/dawn.png?raw=true) | [![Céu azul-turquesa durante o dia](../screenshots/day.jpg)](../../wallpapers/day.png?raw=true) | [![Luz em tons de coral](../screenshots/golden-hour.jpg)](../../wallpapers/golden-hour.png?raw=true) |
 | **Pôr do sol** | **Hora azul** | **Noite** |
-| ![Pôr do sol rosa e laranja](../screenshots/sunset.jpg) | ![Crepúsculo azul-escuro](../screenshots/blue-hour.jpg) | ![Palmeiras sob um céu estrelado](../screenshots/night.jpg) |
+| [![Pôr do sol rosa e laranja](../screenshots/sunset.jpg)](../../wallpapers/sunset.png?raw=true) | [![Crepúsculo azul-escuro](../screenshots/blue-hour.jpg)](../../wallpapers/blue-hour.png?raw=true) | [![Palmeiras sob um céu estrelado](../screenshots/night.jpg)](../../wallpapers/night.png?raw=true) |
 
 ## Atualizações
 

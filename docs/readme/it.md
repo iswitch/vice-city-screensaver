@@ -4,7 +4,7 @@
 
 Un salvaschermo e uno sfondo dinamico per Mac ispirati ai viali di palme e ai colori dei tramonti di **GTA 6**.
 
-![La telecamera scivola tra le palme al tramonto](../preview.webp)
+[![La telecamera scivola tra le palme al tramonto](../preview.webp)](../../wallpapers/sunset.png?raw=true)
 
 **[Scarica per Mac](https://github.com/iswitch/vice-city-screensaver/releases/latest/download/Vice-City-Screensaver.dmg)** · [Guarda il video di 9 secondi](../preview.mp4?raw=true) · [Note di rilascio](https://github.com/iswitch/vice-city-screensaver/releases/latest)
 
@@ -21,11 +21,13 @@ Lo sfondo e il salvaschermo vengono applicati a tutti gli schermi e a tutte le s
 
 Apri **Impostazioni di Sistema → Sfondo → Vice City Screensaver → Modalità cielo**. Con **Segui l’ora locale** il cielo cambia dall’alba alla notte anche mentre lavori. Scegli **Segui l’aspetto di macOS** per seguire l’aspetto chiaro o scuro, oppure mantieni uno dei sei cieli per tutta la giornata.
 
+Fai clic su un’immagine per aprire lo sfondo in 5K (5120 × 2880).
+
 | Alba | Giorno | Ora dorata |
 | :---: | :---: | :---: |
-| ![Alba color lavanda](../screenshots/dawn.jpg) | ![Cielo turchese di giorno](../screenshots/day.jpg) | ![Luce color corallo](../screenshots/golden-hour.jpg) |
+| [![Alba color lavanda](../screenshots/dawn.jpg)](../../wallpapers/dawn.png?raw=true) | [![Cielo turchese di giorno](../screenshots/day.jpg)](../../wallpapers/day.png?raw=true) | [![Luce color corallo](../screenshots/golden-hour.jpg)](../../wallpapers/golden-hour.png?raw=true) |
 | **Tramonto** | **Ora blu** | **Notte** |
-| ![Tramonto rosa e arancione](../screenshots/sunset.jpg) | ![Crepuscolo blu intenso](../screenshots/blue-hour.jpg) | ![Palme sotto un cielo stellato](../screenshots/night.jpg) |
+| [![Tramonto rosa e arancione](../screenshots/sunset.jpg)](../../wallpapers/sunset.png?raw=true) | [![Crepuscolo blu intenso](../screenshots/blue-hour.jpg)](../../wallpapers/blue-hour.png?raw=true) | [![Palme sotto un cielo stellato](../screenshots/night.jpg)](../../wallpapers/night.png?raw=true) |
 
 ## Aggiornamenti
 

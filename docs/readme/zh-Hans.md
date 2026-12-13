@@ -4,7 +4,7 @@
 
 一款为 Mac 制作的屏幕保护程序和动态墙纸，灵感来自 **GTA 6** 中的棕榈大道和落日余晖。
 
-![夕阳下，镜头缓缓穿过棕榈树之间](../preview.webp)
+[![夕阳下，镜头缓缓穿过棕榈树之间](../preview.webp)](../../wallpapers/sunset.png?raw=true)
 
 **[下载 Mac 版](https://github.com/iswitch/vice-city-screensaver/releases/latest/download/Vice-City-Screensaver.dmg)** · [观看 9 秒演示](../preview.mp4?raw=true) · [版本说明](https://github.com/iswitch/vice-city-screensaver/releases/latest)
 
@@ -21,11 +21,13 @@
 
 打开“系统设置”→“墙纸”→“Vice City Screensaver”→“天空”。选择“跟随当地时间”，工作时也能看到天空随当地时间从黎明渐变到夜晚。选择“跟随 macOS 外观”，天空会随 Mac 的浅色或深色外观切换。也可以从下面六种天空中任选一种，全天保留。
 
+点击任意图片即可打开 5K 壁纸（5120 × 2880）。
+
 | 黎明 | 白昼 | 黄金时刻 |
 | :---: | :---: | :---: |
-| ![淡紫色的黎明](../screenshots/dawn.jpg) | ![白天的碧蓝天空](../screenshots/day.jpg) | ![温暖的珊瑚色霞光](../screenshots/golden-hour.jpg) |
+| [![淡紫色的黎明](../screenshots/dawn.jpg)](../../wallpapers/dawn.png?raw=true) | [![白天的碧蓝天空](../screenshots/day.jpg)](../../wallpapers/day.png?raw=true) | [![温暖的珊瑚色霞光](../screenshots/golden-hour.jpg)](../../wallpapers/golden-hour.png?raw=true) |
 | **日落** | **蓝调时刻** | **夜晚** |
-| ![粉橙色的日落](../screenshots/sunset.jpg) | ![深蓝色的暮光](../screenshots/blue-hour.jpg) | ![星空下的棕榈树](../screenshots/night.jpg) |
+| [![粉橙色的日落](../screenshots/sunset.jpg)](../../wallpapers/sunset.png?raw=true) | [![深蓝色的暮光](../screenshots/blue-hour.jpg)](../../wallpapers/blue-hour.png?raw=true) | [![星空下的棕榈树](../screenshots/night.jpg)](../../wallpapers/night.png?raw=true) |
 
 ## 更新
 
