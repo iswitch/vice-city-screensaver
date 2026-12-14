@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.5
+
+- Fixed an issue where the screen saver could stay frozen on one display after the Mac woke from sleep.
+- Palms now keep a clean silhouette up close. Overlapping leaves no longer create dark patches.
+- Optimized palm rendering to reduce GPU work without losing detail or edge smoothing.
+- On high-refresh-rate displays, the screen saver now adjusts its frame rate automatically to save power. Camera speed and resolution stay the same.
+
 ## 1.0.4
 
 - Palm leaves have smoother edges on non-Retina displays, especially at the tips.

@@ -5,40 +5,29 @@ struct Scene {
     float4 camera;
     float4 angles;
     float4 sky;
-    float4 foliage;
-    float4 haze;
+    float2 pixelSize;
     uint2 skyPlates;
-};
-
-struct PalmVertex {
-    float4 point;
-    float4 normal;
 };
 
 struct Tree {
     float4 location;
-    float4 variation;
+    float4 motion;
+    float4 silhouette;
 };
 
 struct SkyVarying {
     float4 position [[position]];
-    float2 uv;
 };
 
 struct PalmVarying {
     float4 position [[position]];
-    float3 normal;
-    float3 local;
-    float eyeDepth;
-    float material;
-    float tonic;
-    float opacity;
+    half4 silhouette [[flat]];
 };
 
 vertex SkyVarying skyVertex(uint id [[vertex_id]]) {
     float2 points[3] = { float2(-1, -1), float2(3, -1), float2(-1, 3) };
     float2 p = points[id];
-    return { float4(p, 0.99999, 1), float2((p.x + 1) * 0.5, (1 - p.y) * 0.5) };
+    return { float4(p, 0.99999, 1) };
 }
 
 // Stops from zenith to horizon for dawn, day, golden hour, sunset, blue hour and night.
@@ -57,9 +46,9 @@ float3 skyGradient(uint index, float altitude) {
     return mix(palette[index][band], palette[index][band + 1], point - float(band));
 }
 
-fragment half4 skyFragment(SkyVarying in [[stage_in]], constant Scene& scene [[buffer(0)]]) {
+half3 skyColor(float2 pixel, constant Scene& scene) {
     float phase = scene.angles.w;
-    float2 uv = in.uv;
+    float2 uv = pixel * scene.pixelSize;
     float altitude = uv.y + 0.055 * sin(uv.x * 2.7) - 0.021 * cos(phase + uv.x * 3.8);
     float3 color = skyGradient(scene.skyPlates.x, altitude);
     if (scene.sky.x > 0) color = mix(color, skyGradient(scene.skyPlates.y, altitude), scene.sky.x);
@@ -94,28 +83,29 @@ fragment half4 skyFragment(SkyVarying in [[stage_in]], constant Scene& scene [[b
         }
     }
     // A sub-channel, stable dither avoids visible bands on the large soft gradient.
-    float dither = fract(52.9829189 * fract(dot(floor(in.position.xy), float2(0.06711056, 0.00583715)))) - 0.5;
+    float dither = fract(52.9829189 * fract(dot(floor(pixel), float2(0.06711056, 0.00583715)))) - 0.5;
     color += dither / 255.0;
-    return half4(half3(clamp(color, 0.0, 1.0)), 1.0h);
+    return half3(clamp(color, 0.0, 1.0));
+}
+
+fragment half4 skyFragment(SkyVarying in [[stage_in]], constant Scene& scene [[buffer(0)]]) {
+    return half4(skyColor(in.position.xy, scene), 1.0h);
 }
 
 vertex PalmVarying palmVertex(uint id [[vertex_id]], uint instance [[instance_id]],
-                              constant PalmVertex* mesh [[buffer(0)]], constant Tree* trees [[buffer(1)]],
+                              const device float4* mesh [[buffer(0)]], constant Tree* trees [[buffer(1)]],
                               constant Scene& scene [[buffer(2)]]) {
-    PalmVertex v = mesh[id];
+    float4 v = mesh[id];
     Tree tree = trees[instance];
-    float3 local = v.point.xyz;
+    float3 local = v.xyz;
     float3 p = local * tree.location.w;
-    float3 n = v.normal.xyz;
-    float a = tree.variation.x;
-    float c = cos(a), s = sin(a);
+    float c = tree.motion.x, s = tree.motion.y;
     p.xz = float2(c * p.x + s * p.z, -s * p.x + c * p.z);
-    n.xz = float2(c * n.x + s * n.z, -s * n.x + c * n.z);
     float wind = smoothstep(0.0, 17.0, local.y);
     // The base of each petiole shares the trunk's wind displacement.
-    float localBend = v.point.w > 0.5 ? mix(0.025, length(local.xz) * 0.072, v.normal.w) : 0.025;
-    p.x += wind * localBend * sin(scene.angles.w * 11.0 + tree.variation.y + local.z * 0.23);
-    p.z += wind * localBend * 0.45 * cos(scene.angles.w * 7.0 + tree.variation.y + local.x * 0.34);
+    float localBend = mix(0.025, length(local.xz) * 0.072, v.w);
+    p.x += wind * localBend * sin(scene.angles.w * 11.0 + tree.motion.z + local.z * 0.23);
+    p.z += wind * localBend * 0.45 * cos(scene.angles.w * 7.0 + tree.motion.z + local.x * 0.34);
     p += tree.location.xyz - scene.camera.xyz;
 
     float yawC = cos(scene.angles.x), yawS = sin(scene.angles.x);
@@ -126,32 +116,16 @@ vertex PalmVarying palmVertex(uint id [[vertex_id]], uint instance [[instance_id
     float rollC = cos(scene.angles.z), rollS = sin(scene.angles.z);
     float2 p2 = float2(rollC * p.x - rollS * y, rollS * p.x + rollC * y);
     const float near = 0.14, far = 156.0;
-    float4 position = float4(p2.x * scene.camera.w * scene.foliage.w, p2.y * scene.camera.w,
+    float4 position = float4(p2.x * scene.camera.w * scene.sky.w, p2.y * scene.camera.w,
                              z * far / (far - near) - far * near / (far - near), z);
-    return { position, n, local, z, v.point.w, tree.variation.z, tree.variation.w };
+    return { position, half4(tree.silhouette) };
 }
 
-fragment half4 palmFragment(PalmVarying in [[stage_in]], bool front [[front_facing]],
-                            constant Scene& scene [[buffer(0)]]) {
-    float3 n = normalize(in.normal);
-    if (!front) n = -n;
-    float3 sun = normalize(float3(0.67, 0.74, 0.31));
-    float diffuse = max(dot(n, sun), 0.0);
-    float up = saturate(n.y * 0.5 + 0.5);
-    float3 color = scene.foliage.xyz;
-    if (in.material < 0.5) {
-        float height = smoothstep(0.7, 17.5, in.local.y);
-        float bark = 0.93 + 0.09 * diffuse + 0.014 * sin(in.local.y * 22.0 + in.tonic * 3.3);
-        float3 trunkTone = mix(float3(0.59, 0.82, 1.02), float3(1.0, 0.94, 1.0), height);
-        color *= trunkTone * bark;
-    } else {
-        float ridge = 0.88 + 0.15 * diffuse + 0.08 * up;
-        float transmittedLight = 0.014 * max(dot(n, -sun), 0.0) * (1.0 - scene.sky.z * 0.65);
-        color *= ridge;
-        color += float3(0.90, 0.60, 0.59) * transmittedLight;
+fragment half4 palmFragment(PalmVarying in [[stage_in]], constant Scene& scene [[buffer(0)]]) {
+    half3 color = in.silhouette.rgb;
+    // Fade once against the sky. Overlapping leaflets must never accumulate opacity.
+    if (in.silhouette.a < 1.0h) {
+        color = mix(skyColor(in.position.xy, scene), color, in.silhouette.a);
     }
-    color *= in.tonic;
-    float distance = smoothstep(8.0, 104.0, in.eyeDepth);
-    color = mix(color, scene.haze.xyz, distance * 0.70);
-    return half4(half3(clamp(color, 0.0, 1.0)), half(in.opacity));
+    return half4(color, 1.0h);
 }

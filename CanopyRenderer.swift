@@ -7,8 +7,7 @@ private struct Scene {
     var camera: SIMD4<Float>
     var angles: SIMD4<Float>
     var sky: SIMD4<Float>
-    var foliage: SIMD4<Float>
-    var haze: SIMD4<Float>
+    var pixelSize: SIMD2<Float>
     var skyPlates: SIMD2<UInt32>
 }
 
@@ -184,7 +183,7 @@ final class CanopyRenderer {
     fileprivate let retinaSamples: Int
     fileprivate let pipelines: [Int: (MTLRenderPipelineState, MTLRenderPipelineState)]
     private let depthState: MTLDepthStencilState
-    private let meshes: [(buffer: MTLBuffer, count: Int)]
+    private let meshes: [(buffer: MTLBuffer, indices: MTLBuffer, count: Int)]
 
     init(device: MTLDevice, resources: URL) throws {
         self.device = device
@@ -209,13 +208,6 @@ final class CanopyRenderer {
 
             pipeline.vertexFunction = library.makeFunction(name: "palmVertex")
             pipeline.fragmentFunction = library.makeFunction(name: "palmFragment")
-            let attachment = pipeline.colorAttachments[0]!
-            attachment.isBlendingEnabled = true
-            attachment.sourceRGBBlendFactor = .sourceAlpha
-            attachment.destinationRGBBlendFactor = .oneMinusSourceAlpha
-            // Distant fronds fade into the already opaque sky. Keep the composed frame opaque for Core Animation.
-            attachment.sourceAlphaBlendFactor = .zero
-            attachment.destinationAlphaBlendFactor = .one
             let palms = try device.makeRenderPipelineState(descriptor: pipeline)
             states[samples] = (sky, palms)
         }
@@ -227,12 +219,15 @@ final class CanopyRenderer {
         guard let depthState = device.makeDepthStencilState(descriptor: depth) else { throw CanopyError.graphics }
         self.depthState = depthState
         meshes = try (0..<3).map { variant in
-            let vertices = makePalm(variant: variant)
-            let buffer = vertices.withUnsafeBytes { bytes in
+            let mesh = makePalm(variant: variant)
+            let buffer = mesh.vertices.withUnsafeBytes { bytes in
                 device.makeBuffer(bytes: bytes.baseAddress!, length: bytes.count, options: .storageModeShared)
             }
-            guard let buffer else { throw CanopyError.graphics }
-            return (buffer, vertices.count)
+            let indices = mesh.indices.withUnsafeBytes { bytes in
+                device.makeBuffer(bytes: bytes.baseAddress!, length: bytes.count, options: .storageModeShared)
+            }
+            guard let buffer, let indices else { throw CanopyError.graphics }
+            return (buffer, indices, mesh.indices.count)
         }
     }
 
@@ -318,9 +313,8 @@ final class CanopyRenderer {
                           angles: SIMD4(0.044 * sin(phase - 0.27),
                                         0.482 + 0.051 * cos(phase + 0.31),
                                         0.011 * sin(phase * 2 - 0.3), phase),
-                          sky: SIMD4(sky.amount, glow, sky.light.nightWeight * 0.86, 0),
-                          foliage: SIMD4(tint.x, tint.y, tint.z, Float(height) / Float(width)),
-                          haze: sky.light.haze,
+                          sky: SIMD4(sky.amount, glow, sky.light.nightWeight * 0.86, Float(height) / Float(width)),
+                          pixelSize: SIMD2(1 / Float(width), 1 / Float(height)),
                           skyPlates: SIMD2(sky.first.rawValue, sky.second.rawValue))
 
         var instances = [[Tree]](repeating: [], count: 3)
@@ -336,8 +330,14 @@ final class CanopyRenderer {
                 let approaching = min(1, max(0, (128 - depth) / 62))
                 let alpha = 0.34 * distant * distant * (3 - 2 * distant)
                           + 0.66 * approaching * approaching * (3 - 2 * approaching)
-                let variation = SIMD4(palm.angle, Float(index) * 1.29, tone, alpha)
-                instances[palm.variant].append(Tree(location: SIMD4(x, 0, depth, palm.scale), variation: variation))
+                // One tint per palm keeps the trunk and all fronds flat even during a close pass.
+                let fog = min(1, max(0, (depth - 8) / 96))
+                var color = tint * tone
+                color += (sky.light.haze - color) * (0.70 * fog * fog * (3 - 2 * fog))
+                color.w = alpha
+                let motion = SIMD4(cos(palm.angle), sin(palm.angle), Float(index) * 1.29, 0)
+                instances[palm.variant].append(Tree(location: SIMD4(x, 0, depth, palm.scale),
+                                                    motion: motion, silhouette: color))
             }
         }
 
@@ -356,8 +356,9 @@ final class CanopyRenderer {
             visibleTrees.withUnsafeBytes { bytes in
                 encoder.setVertexBytes(bytes.baseAddress!, length: bytes.count, index: 1)
             }
-            encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: mesh.count,
-                                   instanceCount: visibleTrees.count)
+            encoder.drawIndexedPrimitives(type: .triangle, indexCount: mesh.count, indexType: .uint16,
+                                          indexBuffer: mesh.indices, indexBufferOffset: 0,
+                                          instanceCount: visibleTrees.count)
         }
     }
 }

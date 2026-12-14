@@ -1,38 +1,40 @@
 import simd
 
-struct PalmVertex {
-    var point: SIMD4<Float>
-    var normal: SIMD4<Float>
-}
-
 struct Tree {
     var location: SIMD4<Float>
-    var variation: SIMD4<Float>
+    var motion: SIMD4<Float>
+    var silhouette: SIMD4<Float>
 }
 
-private final class PalmMesh {
-    var vertices = [PalmVertex]()
+final class PalmMesh {
+    // Shared edges now need just one position and wind weight, regardless of face orientation.
+    var vertices = [SIMD4<Float>]()
+    var indices = [UInt16]()
+    private var lookup = [SIMD4<Float>: UInt16]()
 
-    func triangle(_ a: SIMD3<Float>, _ b: SIMD3<Float>, _ c: SIMD3<Float>, material: Float,
-                  wind: SIMD3<Float>) {
-        let n = simd_cross(b - a, c - a)
-        let length = simd_length(n)
-        if length < 0.000001 { return }
-        let direction = n / length
+    func triangle(_ a: SIMD3<Float>, _ b: SIMD3<Float>, _ c: SIMD3<Float>, wind: SIMD3<Float>) {
+        if simd_length(simd_cross(b - a, c - a)) < 0.000001 { return }
         for (index, pos) in [a, b, c].enumerated() {
-            vertices.append(PalmVertex(point: SIMD4(pos.x, pos.y, pos.z, material),
-                                       normal: SIMD4(direction.x, direction.y, direction.z, wind[index])))
+            let vertex = SIMD4(pos, wind[index])
+            if let existing = lookup[vertex] {
+                indices.append(existing)
+            } else {
+                let next = UInt16(vertices.count)
+                lookup[vertex] = next
+                vertices.append(vertex)
+                indices.append(next)
+            }
         }
     }
 
-    func quad(_ a: SIMD3<Float>, _ b: SIMD3<Float>, _ c: SIMD3<Float>, _ d: SIMD3<Float>, material: Float,
-              wind: SIMD4<Float> = SIMD4(repeating: 1)) {
-        triangle(a, b, c, material: material, wind: SIMD3(wind.x, wind.y, wind.z))
-        triangle(a, c, d, material: material, wind: SIMD3(wind.x, wind.z, wind.w))
+    func quad(_ a: SIMD3<Float>, _ b: SIMD3<Float>, _ c: SIMD3<Float>, _ d: SIMD3<Float>,
+              wind: SIMD4<Float>) {
+        triangle(a, b, c, wind: SIMD3(wind.x, wind.y, wind.z))
+        triangle(a, c, d, wind: SIMD3(wind.x, wind.z, wind.w))
     }
 }
 
-func makePalm(variant: Int) -> [PalmVertex] {
+func makePalm(variant: Int) -> PalmMesh {
     let mesh = PalmMesh()
     let height: Float = [15.9, 18.1, 16.8][variant]
     let lean = SIMD2<Float>([2.15, -1.67, 1.04][variant], [-0.38, 0.75, 0.98][variant])
@@ -57,7 +59,7 @@ func makePalm(variant: Int) -> [PalmVertex] {
         for side in 0..<tubeSides {
             let neighbor = (side + 1) % tubeSides
             mesh.quad(rings[band][side], rings[band + 1][side],
-                      rings[band + 1][neighbor], rings[band][neighbor], material: 0)
+                      rings[band + 1][neighbor], rings[band][neighbor], wind: .zero)
         }
     }
 
@@ -127,7 +129,7 @@ func makePalm(variant: Int) -> [PalmVertex] {
             let nextWind = profiles[joint + 1].wind
             // Adjacent strips share their edge so the spine has a continuous outline.
             mesh.quad(a - sideA * bladeCore, a + sideA * bladeCore,
-                      b + sideB * nextWidth, b - sideB * nextWidth, material: 1,
+                      b + sideB * nextWidth, b - sideB * nextWidth,
                       wind: SIMD4(wind, wind, nextWind, nextWind))
             if u < 0.105 { continue }
 
@@ -167,13 +169,13 @@ func makePalm(variant: Int) -> [PalmVertex] {
                     let row = [center - flank * width, center + fold * (width * 0.095), center + flank * width]
                     let rowWind = wind + (1 - wind) * t
                     let bladeWind = SIMD4(previousWind, rowWind, rowWind, previousWind)
-                    mesh.quad(previous[0], row[0], row[1], previous[1], material: 1, wind: bladeWind)
-                    mesh.quad(previous[1], row[1], row[2], previous[2], material: 1, wind: bladeWind)
+                    mesh.quad(previous[0], row[0], row[1], previous[1], wind: bladeWind)
+                    mesh.quad(previous[1], row[1], row[2], previous[2], wind: bladeWind)
                     previous = row
                     previousWind = rowWind
                 }
             }
         }
     }
-    return mesh.vertices
+    return mesh
 }

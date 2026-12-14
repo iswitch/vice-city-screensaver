@@ -360,6 +360,12 @@ private final class CanopyOutput: NSObject {
     private var sampleStart = 0.0
     private var sampleFrames = 0
     private var sampleLongestInterval = 0.0
+    private var refreshCount = 0
+    private var sampleRefreshStart = 0
+    private var sampleGPUTime = 0.0
+    private var nativeGPULoad = 0.0
+    private var halfRate = false
+    private var changeWindows = 0
     private var dark: Bool
     private(set) var skyMode: CanopySkyMode
     private var clockSkyHour: Double?
@@ -414,29 +420,16 @@ private final class CanopyOutput: NSObject {
 
     func setRunning(_ state: Bool) {
         wantsAnimation = state
-        guard CGDisplayIsActive(display) > 0 else {
-            freeze()
-            return
-        }
-        let goal = state ? 1.0 : 0.0
-        guard targetSpeed != goal else { return }
-        frameWatchdog?.invalidate()
-        frameWatchdog = nil
-        slowdownTimer?.invalidate()
-        slowdownTimer = nil
-        startSpeed = speed
-        targetSpeed = goal
-        speedStart = CACurrentMediaTime()
-        previousTime = speedStart
+        // The lock request can precede display activation. Keep watching until unlock,
+        // even if Quartz temporarily removes this screen and sends no further callback.
         if !state {
-            log.notice("Slowing display=\(self.display) context=\(self.context.contextId) scene=\(self.presentedPhase)")
-        }
-        if state {
-            if clock == nil { startDisplayLink() }
+            frameWatchdog?.invalidate()
+            frameWatchdog = nil
+        } else if frameWatchdog == nil {
             let timer = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
-                guard let self, self.targetSpeed > 0 else { return }
-                // Quartz can return -1 for a removed display. Only a positive value is active.
-                guard CGDisplayIsActive(self.display) > 0 else { self.refreshDisplay(); return }
+                guard let self, self.wantsAnimation else { return }
+                self.refreshDisplay()
+                guard self.targetSpeed > 0 else { return }
                 let now = CACurrentMediaTime()
                 guard now - max(self.presentedAt, self.speedStart) >= 1,
                       CGDisplayIsAsleep(self.display) == 0 else { return }
@@ -459,8 +452,33 @@ private final class CanopyOutput: NSObject {
             frameWatchdog = timer
             RunLoop.main.add(timer, forMode: .common)
         }
-        if !state, clock == nil { freeze() }
-        if !state, clock != nil {
+        refreshDisplay()
+    }
+
+    func refreshDisplay() {
+        // Quartz can return -1 for a removed display. Only a positive value is active.
+        guard CGDisplayIsActive(display) > 0 else {
+            freeze()
+            idleSkyTimer?.invalidate()
+            idleSkyTimer = nil
+            return
+        }
+        let goal = wantsAnimation ? 1.0 : 0.0
+        guard targetSpeed != goal else {
+            if !wantsAnimation, idleSkyTimer == nil { updateIdleSkyTimer() }
+            return
+        }
+        slowdownTimer?.invalidate()
+        slowdownTimer = nil
+        startSpeed = speed
+        targetSpeed = goal
+        speedStart = CACurrentMediaTime()
+        previousTime = speedStart
+        if wantsAnimation {
+            if clock == nil { startDisplayLink() }
+            log.notice("Starting display=\(self.display) context=\(self.context.contextId)")
+        } else if clock != nil {
+            log.notice("Slowing display=\(self.display) context=\(self.context.contextId) scene=\(self.presentedPhase)")
             // After sleep the display link can stop delivering frames before the slowdown completes.
             // Give the final GPU frame time to present, then restore idle updates if it never arrives.
             let timer = Timer(timeInterval: Self.slowdownDuration + 0.25, repeats: false) { [weak self] _ in
@@ -472,20 +490,10 @@ private final class CanopyOutput: NSObject {
             }
             slowdownTimer = timer
             RunLoop.main.add(timer, forMode: .common)
+        } else {
+            freeze()
         }
         updateIdleSkyTimer()
-    }
-
-    func refreshDisplay() {
-        // Keep the host's intent if the same context survives unplugging or clamshell mode.
-        if CGDisplayIsActive(display) <= 0 {
-            freeze()
-            idleSkyTimer?.invalidate()
-            idleSkyTimer = nil
-        } else {
-            setRunning(wantsAnimation)
-            updateIdleSkyTimer()
-        }
     }
 
     private func startDisplayLink() {
@@ -493,6 +501,12 @@ private final class CanopyOutput: NSObject {
         sampleStart = 0
         sampleFrames = 0
         sampleLongestInterval = 0
+        refreshCount = 0
+        sampleRefreshStart = 0
+        sampleGPUTime = 0
+        nativeGPULoad = 0
+        halfRate = false
+        changeWindows = 0
         presentedAt = 0
         // NSScreen.screens may still list the old dock in a long-lived wallpaper extension.
         // Bind to the host's actual display ID and coalesce refreshes while the main queue is busy.
@@ -504,6 +518,9 @@ private final class CanopyOutput: NSObject {
         let source = DispatchSource.makeUserDataAddSource(queue: .main)
         source.setEventHandler { [weak self, weak link] in
             guard let self, let link, self.clock === link else { return }
+            // Count coalesced refreshes too. Skip before encoding and keep camera time continuous.
+            self.refreshCount += Int(self.ticks?.data ?? 1)
+            if self.halfRate && !self.refreshCount.isMultiple(of: 2) { return }
             self.tick()
         }
         source.activate()
@@ -530,8 +547,6 @@ private final class CanopyOutput: NSObject {
         guard clock != nil || speed != 0 || targetSpeed != 0 else { return }
         // A GPU frame still in flight belongs to the previous presentation and must not replace the visible frame.
         generation += 1
-        frameWatchdog?.invalidate()
-        frameWatchdog = nil
         slowdownTimer?.invalidate()
         slowdownTimer = nil
         stopDisplayLink()
@@ -651,10 +666,12 @@ private final class CanopyOutput: NSObject {
             let rampStart = speedStart
             command.addCompletedHandler { [weak self] completed in
                 let visible = completed.status == .completed
+                let gpuTime = max(0, completed.gpuEndTime - completed.gpuStartTime)
                 DispatchQueue.main.async {
                     guard let self else { return }
                     self.rendering.remove(surfaceID)
                     guard self.generation == renderGeneration, visible, frame > self.presentedFrame else { return }
+                    self.sampleGPUTime += gpuTime
                     self.present(next.image, phase: framePhase, skyHour: frameSkyHour, frame: frame)
                     // Finish on the rendered end of this ramp, even with multiple GPU frames in flight.
                     if stopAfterFrame, self.speedStart == rampStart { self.freeze() }
@@ -683,8 +700,35 @@ private final class CanopyOutput: NSObject {
         if elapsed >= 2 {
             let fps = Int((Double(sampleFrames - 1) / elapsed).rounded())
             let gap = Int((sampleLongestInterval * 1000).rounded())
-            log.notice("Rendered display=\(self.display) context=\(self.context.contextId) fps=\(fps) maxIntervalMs=\(gap)")
+            let refreshes = refreshCount - sampleRefreshStart
+            let hz = Double(refreshes) / elapsed
+            // Estimate the cost at full refresh even when skipping frames. Otherwise the
+            // savings from halving the rate would immediately trigger a return to full speed.
+            nativeGPULoad = sampleGPUTime / elapsed * Double(refreshes) / Double(sampleFrames - 1)
+            let demand = CanopyDesktop.shared.outputs.values.reduce(0.0) { total, output in
+                guard output.targetSpeed > 0, now - output.presentedAt < 1 else { return total }
+                return total + output.nativeGPULoad
+            }
+            if wantsAnimation {
+                // Two busy windows to save power, five light ones to restore full refresh.
+                // Only halve high-refresh displays: keep ordinary 60 Hz panels at native speed.
+                let missed = Double(sampleFrames - 1) < Double(refreshes) * 0.90
+                let change = halfRate ? demand < 0.10 : (demand > 0.16 || missed)
+                changeWindows = change ? changeWindows + 1 : 0
+                if hz < 115 {
+                    halfRate = false
+                    changeWindows = 0
+                } else if changeWindows >= (halfRate ? 5 : 2) {
+                    halfRate.toggle()
+                    changeWindows = 0
+                }
+            }
+            let divisor = halfRate ? 2 : 1
+            let estimatedPercent = Int((demand * 100).rounded())
+            log.notice("Rendered display=\(self.display) context=\(self.context.contextId) fps=\(fps) maxIntervalMs=\(gap) nativeGPUPercent=\(estimatedPercent) nextDivisor=\(divisor)")
             sampleStart = now
+            sampleRefreshStart = refreshCount
+            sampleGPUTime = 0
             sampleFrames = 1
             sampleLongestInterval = 0
         }
